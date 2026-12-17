@@ -140,12 +140,12 @@ const bgmBtn=document.createElement('button');
 bgmBtn.type='button';bgmBtn.className='bgmt';bgmBtn.setAttribute('aria-label','배경음악');
 const bgmPlay=()=>{if(!bgmOn)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
 const bgmSync=()=>{bgmBtn.textContent=bgmOn?'🎵':'🔇';bgmBtn.setAttribute('aria-label',bgmOn?'배경음악 끄기':'배경음악 켜기');bgmBtn.setAttribute('aria-pressed',bgmOn?'true':'false');bgmBtn.title=bgmBtn.getAttribute('aria-label');bgmBtn.classList.toggle('off',!bgmOn)};
-bgmBtn.addEventListener('click',()=>{bgmOn=!bgmOn;try{localStorage.setItem(BGM_KEY,bgmOn?'1':'0')}catch(e){}bgmSync();if(bgmOn)bgmPlay();else bgm.pause()});
+bgmBtn.addEventListener('click',()=>{if(bgmOn&&bgm.paused){bgmWoke=false;bgmPlay();return}bgmOn=!bgmOn;try{localStorage.setItem(BGM_KEY,bgmOn?'1':'0')}catch(e){}bgmSync();if(bgmOn)bgmPlay();else bgm.pause()});
 bgmSync();document.body.appendChild(bgmBtn);
 let bgmWoke=false;
-const bgmWake=()=>{if(bgmWoke)return;bgmWoke=true;bgmPlay()};
-document.addEventListener('pointerdown',bgmWake,{capture:true});
-document.addEventListener('click',bgmWake,{capture:true});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bgm.pause();else bgmPlay()});
+// 휴대폰은 손가락을 '뗄 때'만 소리를 허락한다: 재생이 실제로 시작된 뒤에만 깨운 것으로 치고, 실패하면 다음 터치에 다시 시도한다
+const bgmWake=e=>{if(bgmWoke||!bgmOn)return;const t=e&&e.target;if(t&&t.closest&&t.closest('[data-bgm],.bgmt'))return;const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
+['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,bgmWake,{capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgm.pause();bgmWoke=false}else bgmWake()});
 }</script>
 </body></html>
