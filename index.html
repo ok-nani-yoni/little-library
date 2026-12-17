@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>아일라와 스텔라의 작은 서재</title>
-<meta name="theme-color" content="#fcf6c6">
-<link rel="manifest" href="manifest.webmanifest?v=20261217232122">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261217232122">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261217232122">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261217232122">
-<link rel="shortcut icon" href="icon.png?v=20261217232122">
+<meta name="theme-color" content="#f8f4e9">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest?v=20261217235400">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261217235400">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261217235400">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261217235400">
+<link rel="shortcut icon" href="icon.png?v=20261217235400">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="작은 서재">
@@ -14,10 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--wall:light-dark(#f6ead3,#2a2019);--ink:light-dark(#3b2a1d,#f3e6cf);--soft:light-dark(#8a6f55,#bfa686);--wood:light-dark(#b9773d,#8a552a);--wood2:light-dark(#8f5527,#5e3818);--star:#ffc93c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--wall:#f6ead3;--ink:#3b2a1d;--soft:#8a6f55;--wood:#b9773d;--wood2:#8f5527;--star:#ffc93c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--wall);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(light-dark(#0000000a,#ffffff08) 1px,#0000 1.5px);background-size:14px 14px}
+body{margin:0;min-height:100vh;background:var(--wall);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(#0000000a 1px,#0000 1.5px);background-size:14px 14px}
 header{max-width:900px;margin:0 auto;padding:34px 20px 8px;text-align:center}
 h1{font-family:Gaegu,sans-serif;font-size:46px;line-height:1.05;margin:0}
 h1 span{color:var(--star);text-shadow:0 0 1px var(--wood2)}
@@ -37,7 +37,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 .cv i{font-style:normal;font-size:13px;color:#e7dcc2}
 .new{position:absolute;top:-10px;right:-6px;background:#e0533a;color:#fff;font:700 14px Gaegu,sans-serif;padding:2px 9px;border-radius:999px;transform:rotate(8deg)}
 .bk{position:relative}
-.slot{aspect-ratio:3/4.2;border:2.5px dashed light-dark(#c9a983,#6b5440);border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-family:Gaegu,sans-serif;font-size:19px;line-height:1.2;padding:10px}
+.slot{aspect-ratio:3/4.2;border:2.5px dashed #c9a983;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-family:Gaegu,sans-serif;font-size:19px;line-height:1.2;padding:10px}
 .count{text-align:center;color:var(--soft);font-family:Gaegu,sans-serif;font-size:20px;margin:-20px 0 0}
 #rd{position:fixed;inset:0;z-index:9;background:#0e1630;display:none;flex-direction:column}
 #rd.on{display:flex}
@@ -53,7 +53,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 .who a[aria-current=page]{background:var(--wood2);color:#fff8e2}
 .who a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .tabs{display:flex;justify-content:center;gap:8px;margin:14px auto 0;padding:0 16px;flex-wrap:wrap}
-.tabs a{min-height:44px;display:flex;align-items:center;padding:0 20px;border-radius:999px;font:700 21px Gaegu,sans-serif;color:var(--ink);text-decoration:none;background:light-dark(#ecdcbf,#3a2c21)}
+.tabs a{min-height:44px;display:flex;align-items:center;padding:0 20px;border-radius:999px;font:700 21px Gaegu,sans-serif;color:var(--ink);text-decoration:none;background:#ecdcbf}
 .tabs a[aria-current=page]{background:var(--wood2);color:#fff8e2}
 .tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .tabs small{font:14px "Gowun Dodum",sans-serif;margin-left:6px;opacity:.75}
@@ -67,7 +67,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 #rd img.big{flex:1;object-fit:contain;width:100%;min-height:0;background:#fbf6ea;padding:64px 16px 16px}
 @media(prefers-reduced-motion:reduce){#rd{animation:none}.bk{transition:none}.bk:hover{transform:none}}
 /* 배경음악 켜기·끄기 버튼 */
-.bgmt{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);width:40px;height:40px;min-height:40px;min-width:40px;padding:0;border:2px solid var(--wood2);border-radius:50%;background:light-dark(#fff8e8,#3a2c21);color:var(--ink);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px #0002;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.bgmt{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);width:40px;height:40px;min-height:40px;min-width:40px;padding:0;border:2px solid var(--wood2);border-radius:50%;background:#fff8e8;color:var(--ink);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px #0002;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .bgmt:active{transform:scale(.92)}
 .bgmt.off{opacity:.55;filter:grayscale(1)}
 .bgmt:focus-visible{outline:3px solid var(--star);outline-offset:2px}
@@ -78,8 +78,9 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <main id="shelves"></main>
 <div id="rd" role="dialog" aria-modal="true" aria-label="그림책 읽기"><div class="bar"><button id="back">‹ 책장</button><span id="rt"></span></div><iframe id="fr" title="그림책"></iframe><img class="big" id="pic" alt="" hidden></div>
 <script>{
-// BUILD stamp: change on every publish so phones fetch fresh book files instead of cached ones
-const BUILD='20261217232122';
+// BUILD stamp: change on every publish so phones fetch fresh book files instead of cached ones.
+// sw.js의 VERSION도 같은 값으로 맞춥니다.
+const BUILD='20261217235400';
 // 작가(아이): id, 필명(책에 보이는 이름), 점 색. 실명은 쓰지 않습니다.
 const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9'},{a:'stella',n:'스텔라',ac:'#ffc93c'}];
 // 새 작품은 여기에 한 줄 추가합니다. a=작가 id, k=tale(동화)|comic(만화)|art(그림)
@@ -154,5 +155,12 @@ const bgmWake=e=>{if(bgmWoke||!bgmOn)return;const t=e&&e.target;if(t&&t.closest&
 // 열리자마자 한 번 시도: 홈 화면 앱 등 브라우저가 허락하면 터치 없이 재생, 아니면 첫 터치에서 재생
 if(document.visibilityState==='visible')bgmWake();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgm.pause();bgmWoke=false}else bgmWake()});
+}</script>
+<script>{
+// 오프라인 읽기: 서비스워커가 책·표지·그림·음악을 미리 받아 두어 인터넷이 없어도 열립니다.
+if('serviceWorker' in navigator){
+ const reg=()=>navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if(document.readyState==='complete')reg();else addEventListener('load',reg);
+}
 }</script>
 </body></html>
