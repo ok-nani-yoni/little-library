@@ -146,6 +146,8 @@ let bgmWoke=false;
 // 휴대폰은 손가락을 '뗄 때'만 소리를 허락한다: 재생이 실제로 시작된 뒤에만 깨운 것으로 치고, 실패하면 다음 터치에 다시 시도한다
 const bgmWake=e=>{if(bgmWoke||!bgmOn)return;const t=e&&e.target;if(t&&t.closest&&t.closest('[data-bgm],.bgmt'))return;const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
 ['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,bgmWake,{capture:true}));
+// 열리자마자 한 번 시도: 홈 화면 앱 등 브라우저가 허락하면 터치 없이 재생, 아니면 첫 터치에서 재생
+if(document.visibilityState==='visible')bgmWake();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgm.pause();bgmWoke=false}else bgmWake()});
 }</script>
 </body></html>
