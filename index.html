@@ -61,6 +61,11 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 .wall .slot{aspect-ratio:1}
 #rd img.big{flex:1;object-fit:contain;width:100%;min-height:0;background:#fbf6ea;padding:64px 16px 16px}
 @media(prefers-reduced-motion:reduce){#rd{animation:none}.bk{transition:none}.bk:hover{transform:none}}
+/* 배경음악 켜기·끄기 버튼 */
+.bgmt{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);width:40px;height:40px;min-height:40px;min-width:40px;padding:0;border:2px solid var(--wood2);border-radius:50%;background:light-dark(#fff8e8,#3a2c21);color:var(--ink);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px #0002;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.bgmt:active{transform:scale(.92)}
+.bgmt.off{opacity:.55;filter:grayscale(1)}
+.bgmt:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 </style></head><body>
 <header><p class="kick">아일라와 스텔라의 작은 서재</p><h1 id="ttl">작은 <span>서재</span></h1><p>직접 그린 동화, 만화, 그림을 모아요. 표지를 누르면 열려요.</p></header>
 <nav class="who" id="who" aria-label="작가"></nav>
@@ -123,5 +128,24 @@ addEventListener('hashchange',route);route();
 // If a newer version was published while this page stayed open (or came from cache), reload once.
 const fresh=()=>{fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('reloadedFor')===m[1])return;sessionStorage.setItem('reloadedFor',m[1])}catch(e){}location.reload()}}).catch(()=>{})};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fresh()});addEventListener('pageshow',e=>{if(e.persisted)fresh()});fresh();
+}
+</script>
+<script>{
+// 배경음악: 처음 손가락으로 누를 때 시작하고, 화면을 벗어나면 멈춘다.
+const BGM_KEY='little_library_bgm';
+let bgmOn=true;
+try{bgmOn=localStorage.getItem(BGM_KEY)!=='0'}catch(e){}
+const bgm=new Audio('bgm.mp3');bgm.loop=true;bgm.volume=.25;bgm.preload='auto';
+const bgmBtn=document.createElement('button');
+bgmBtn.type='button';bgmBtn.className='bgmt';bgmBtn.setAttribute('aria-label','배경음악');
+const bgmPlay=()=>{if(!bgmOn)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
+const bgmSync=()=>{bgmBtn.textContent=bgmOn?'🎵':'🔇';bgmBtn.setAttribute('aria-label',bgmOn?'배경음악 끄기':'배경음악 켜기');bgmBtn.setAttribute('aria-pressed',bgmOn?'true':'false');bgmBtn.title=bgmBtn.getAttribute('aria-label');bgmBtn.classList.toggle('off',!bgmOn)};
+bgmBtn.addEventListener('click',()=>{bgmOn=!bgmOn;try{localStorage.setItem(BGM_KEY,bgmOn?'1':'0')}catch(e){}bgmSync();if(bgmOn)bgmPlay();else bgm.pause()});
+bgmSync();document.body.appendChild(bgmBtn);
+let bgmWoke=false;
+const bgmWake=()=>{if(bgmWoke)return;bgmWoke=true;bgmPlay()};
+document.addEventListener('pointerdown',bgmWake,{capture:true});
+document.addEventListener('click',bgmWake,{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bgm.pause();else bgmPlay()});
 }</script>
 </body></html>
