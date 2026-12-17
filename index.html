@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>아일라와 스텔라의 작은 서재</title>
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="작은 서재">
 <meta name="claude:search" content="아일라와 스텔라의 작은 서재. 두 아이가 직접 그린 동화, 만화, 그림을 아일라 책장과 스텔라 책장으로 나눠 모아 두는 책장. 작가를 고른 뒤 동화·만화·그림 탭에서 고르고, 나무 선반 위 표지를 누르면 책이 열려 손가락으로 밀어 넘겨 볼 수 있으며 그림은 액자로 걸려 크게 볼 수 있습니다. 따뜻한 나무색과 크림색 벽, 손글씨 느낌 글씨. 그림책 서재, 동화책 모음집.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -65,7 +69,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <div id="rd" role="dialog" aria-modal="true" aria-label="그림책 읽기"><div class="bar"><button id="back">‹ 책장</button><span id="rt"></span></div><iframe id="fr" title="그림책"></iframe><img class="big" id="pic" alt="" hidden></div>
 <script>{
 // BUILD stamp: change on every publish so phones fetch fresh book files instead of cached ones
-const BUILD='20261217012224';
+const BUILD='20261217082621';
 // 작가(아이): id, 필명(책에 보이는 이름), 점 색. 실명은 쓰지 않습니다.
 const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9'},{a:'stella',n:'스텔라',ac:'#ffc93c'}];
 // 새 작품은 여기에 한 줄 추가합니다. a=작가 id, k=tale(동화)|comic(만화)|art(그림)
