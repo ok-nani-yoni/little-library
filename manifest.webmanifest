@@ -1,0 +1,16 @@
+{
+  "name": "아일라와 스텔라의 작은 서재",
+  "short_name": "작은 서재",
+  "description": "아일라와 스텔라가 직접 그린 동화, 만화, 그림을 모아 둔 책장",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcf6c6",
+  "theme_color": "#fcf6c6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
