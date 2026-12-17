@@ -160,7 +160,7 @@ const rs=document.getElementById('restart');if(rs)rs.addEventListener('click',e=
 // ---- 페이지 고르기: 가운데 번호를 누르면 옆으로 밀어 고르는 가로 스트립과 슬라이더가 열립니다.
 const pkEsc=v=>String(v).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 const pkPages=book.querySelectorAll('.page');
-const pkText=i=>{const el=pkPages[i]&&pkPages[i].querySelector('.txt');const s=el?[...el.children].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).join(' '):'';return s.length>42?s.slice(0,42)+'…':s};
+const pkText=i=>{const el=pkPages[i]&&pkPages[i].querySelector('.txt');const s=el?(el.innerText||el.textContent).replace(/\s+/g,' ').trim():'';return s.length>42?s.slice(0,42)+'…':s};
 const pkName=i=>i===0?'표지':i===n-1?'끝':i+'쪽';
 const pk=document.createElement('div');pk.id='pk';
 pk.innerHTML='<div class="pksheet" role="dialog" aria-modal="true" aria-labelledby="pktitle">'
