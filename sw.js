@@ -1,7 +1,7 @@
 /* 아일라와 스텔라의 작은 서재 — 서비스워커
    책·표지·그림·배경음악을 미리 받아 두어 인터넷이 없어도 책이 열리게 합니다.
    VERSION은 index.html의 BUILD와 같은 값으로 맞춥니다(새로 올릴 때 둘 다 바꿉니다). */
-const VERSION = '20261218094300';
+const VERSION = '20261218103600';
 const CACHE = 'little-library-' + VERSION;
 
 /* 앱 셸: 첫 화면, 매니페스트, 아이콘, 표지, 책 본문 모두 */
@@ -10,6 +10,8 @@ const CORE = [
   'index.html',
   'manifest.webmanifest',
   'bgm.mp3',
+  './bgm2.mp3',
+  './bgm3.mp3',
   'icon.png',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
