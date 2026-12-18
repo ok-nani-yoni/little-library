@@ -268,13 +268,13 @@ if(window.top===window.self){
  let vol=on?readNum('little_library_bgm_vol',.25):0;
  if(!(vol>0&&vol<=1))vol=0;
  if(vol>0){
-  // 재생 목록: 3곡을 차례로 이어 재생하고, 마지막 곡 다음에는 첫 곡으로 돌아갑니다.
-  const list=['../bgm.mp3','../bgm2.mp3','../bgm3.mp3'];let idx=0;
+  // 재생 목록: 열 때 시작 곡을 무작위로 고르고, 한 곡이 끝나면 방금 곡을 뺀 나머지 두 곡 중 하나를 무작위로 골라 이어 재생합니다.
+  const list=['../bgm.mp3','../bgm2.mp3','../bgm3.mp3'];let idx=Math.floor(Math.random()*list.length);
   const a=new Audio(list[idx]);a.id='bgm';a.loop=false;a.volume=vol;a.preload='auto';a.hidden=true;document.body.appendChild(a);
   let woke=false;
   const go=()=>{if(woke)return;const p=a.play();if(p&&p.then)p.then(()=>{woke=true}).catch(()=>{});else woke=true};
-  // 곡이 끝나면(ended) 다음 곡으로 넘어가 이어서 재생합니다.
-  a.addEventListener('ended',()=>{idx=(idx+1)%list.length;a.src=list[idx];a.volume=vol;const p=a.play();if(p&&p.then)p.then(()=>{woke=true}).catch(()=>{woke=false});else woke=true});
+  // 곡이 끝나면(ended) 방금 곡은 빼고 나머지 두 곡 중 하나를 무작위로 골라 이어서 재생합니다.
+  a.addEventListener('ended',()=>{idx=(idx+1+Math.floor(Math.random()*(list.length-1)))%list.length;a.src=list[idx];a.volume=vol;const p=a.play();if(p&&p.then)p.then(()=>{woke=true}).catch(()=>{woke=false});else woke=true});
   ['pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,go,{capture:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){a.pause();woke=false}else go()});
   addEventListener('pageshow',go);

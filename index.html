@@ -3,11 +3,11 @@
 <title>아일라와 스텔라의 작은 서재</title>
 <meta name="theme-color" content="#f8f4e9">
 <meta name="color-scheme" content="light">
-<link rel="manifest" href="manifest.webmanifest?v=20261218103600">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218103600">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218103600">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218103600">
-<link rel="shortcut icon" href="icon.png?v=20261218103600">
+<link rel="manifest" href="manifest.webmanifest?v=20261218104543">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218104543">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218104543">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218104543">
+<link rel="shortcut icon" href="icon.png?v=20261218104543">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="작은 서재">
@@ -104,7 +104,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <nav class="who" id="who" aria-label="작가"></nav>
 <nav class="tabs" id="tabs" aria-label="종류"></nav>
 <main id="shelves"></main>
-<p class="ver">앱 버전 v2.2</p>
+<p class="ver">앱 버전 v2.2.1</p>
 <div id="rd" role="dialog" aria-modal="true" aria-label="그림책 읽기"><div class="bar"><button id="back">‹ 책장</button><span id="rt"></span></div><iframe id="fr" title="그림책"></iframe><img class="big" id="pic" alt="" hidden></div>
 <div id="set" role="dialog" aria-modal="true" aria-labelledby="settitle"><div class="card">
 <h2 id="settitle" aria-label="설정"><span>⚙️ 설정</span><button type="button" id="setx" aria-label="설정 닫기">✕</button></h2>
@@ -130,7 +130,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <script>{
 // BUILD stamp: change on every publish so phones fetch fresh book files instead of cached ones.
 // sw.js의 VERSION도 같은 값으로 맞춥니다.
-const BUILD='20261218103600';
+const BUILD='20261218104543';
 // 작가(아이): id, 필명(책에 보이는 이름), 점 색. 실명은 쓰지 않습니다.
 const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9'},{a:'stella',n:'스텔라',ac:'#ffc93c'}];
 // 새 작품은 여기에 한 줄 추가합니다. a=작가 id, k=tale(동화)|comic(만화)|art(그림)
@@ -195,13 +195,13 @@ const readNum=(k,d)=>{try{const v=parseFloat(localStorage.getItem(k));return isF
 const readOn=()=>{try{return localStorage.getItem(BGM_KEY)!=='0'}catch(e){return true}};
 const startVol=()=>{const v=readNum(VOL_KEY,DEF);return VOLS.indexOf(v)<0?DEF:v};
 let vol=readOn()?startVol():0;   // 서재를 꺼 두었으면 음량도 0에서 시작
-// 재생 목록: 3곡을 차례로 이어 재생하고, 마지막 곡 다음에는 첫 곡으로 돌아갑니다.
-const BGM_LIST=['bgm.mp3','bgm2.mp3','bgm3.mp3'];let bgmIdx=0;
-const bgm=document.getElementById('bgm');bgm.loop=false;bgm.volume=vol;
+// 재생 목록: 열 때 시작 곡을 무작위로 고르고, 한 곡이 끝나면 방금 곡을 뺀 나머지 두 곡 중 하나를 무작위로 골라 이어 재생합니다.
+const BGM_LIST=['bgm.mp3','bgm2.mp3','bgm3.mp3'];let bgmIdx=Math.floor(Math.random()*BGM_LIST.length);
+const bgm=document.getElementById('bgm');bgm.src=BGM_LIST[bgmIdx];bgm.loop=false;bgm.volume=vol;
 const bgmPlay=()=>{if(!(vol>0))return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
 let bgmWoke=false;
-// 곡이 끝나면(ended) 다음 곡으로 넘어가 이어서 재생합니다.
-const bgmNext=()=>{bgmIdx=(bgmIdx+1)%BGM_LIST.length;bgm.src=BGM_LIST[bgmIdx];bgm.volume=vol;
+// 곡이 끝나면(ended) 방금 곡은 빼고 나머지 두 곡 중 하나를 무작위로 골라 이어서 재생합니다.
+const bgmNext=()=>{bgmIdx=(bgmIdx+1+Math.floor(Math.random()*(BGM_LIST.length-1)))%BGM_LIST.length;bgm.src=BGM_LIST[bgmIdx];bgm.volume=vol;
  if(!(vol>0))return;const p=bgm.play();
  if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{bgmWoke=false});else bgmWoke=true};
 bgm.addEventListener('ended',bgmNext);
