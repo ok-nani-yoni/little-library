@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>작은 서재 새 디자인 시안</title>
+<meta name="theme-color" content="#14203f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* ===== 시안 공통 뼈대 ===== */
+:root{--barH:68px;--safeB:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--barH) + var(--safeB) + 24px);background-image:var(--bgimg);background-size:var(--bgsize,auto);background-attachment:fixed}
+button{font-family:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+
+/* 시안 고르기(비교용, 실제 앱에는 없음) */
+.pick{position:sticky;top:0;z-index:30;display:flex;justify-content:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:#0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pick button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#ffffff26;color:#fff;font:700 16px Gaegu,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:#222}
+body.shot .pick{display:none}
+
+/* 머리 */
+header{padding:22px 0 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.kick{margin:0;font:700 17px Gaegu,sans-serif;color:var(--soft)}
+h1{margin:0;font:700 38px/1.05 Gaegu,sans-serif;color:var(--ink)}
+h1 span{color:var(--accent)}
+.hello{margin:4px 0 0;color:var(--soft);font-size:15px}
+
+/* 작가 고르기: 동그란 얼굴 두 개 */
+.who{display:flex;gap:8px;flex:none}
+.who a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--soft);font:700 14px Gaegu,sans-serif}
+.who a i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;background:var(--chip);border:3px solid transparent;transition:transform .15s}
+.who a[aria-current=page]{color:var(--ink)}
+.who a[aria-current=page] i{border-color:var(--ac);transform:scale(1.08);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ac)}
+
+/* 홈: 인사 + 두 아이 카드 + 새로 들어온 작품 */
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.kid{all:unset;cursor:pointer;position:relative;padding:16px 14px 14px;border-radius:var(--r);background:var(--card);color:var(--cardInk);box-shadow:var(--shadow);overflow:hidden;border:var(--cardBorder)}
+.kid .face{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--ac)}
+.kid b{display:block;margin-top:10px;font:700 26px/1 Gaegu,sans-serif}
+.kid small{display:block;margin-top:4px;font-size:13px;opacity:.8}
+.kid em{position:absolute;right:12px;top:14px;font:700 15px Gaegu,sans-serif;font-style:normal;opacity:.85}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 10px}
+.sec h2{margin:0;font:700 25px Gaegu,sans-serif}
+.sec span{font-size:13px;color:var(--soft)}
+.row{display:flex;gap:16px;overflow-x:auto;padding:12px 8px 18px;margin:0 -8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row>div{flex:none;width:138px;scroll-snap-align:start}
+.row .bk{width:100%}
+.row .cv b{font-size:21px}
+.row .cv i{display:none}
+body{word-break:keep-all}
+.tip{margin:8px 0 0;padding:14px 16px;border-radius:var(--r);background:var(--chip);font:18px/1.35 Gaegu,sans-serif;color:var(--ink)}
+
+/* 책 표지 */
+.bk{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;aspect-ratio:3/4.2;transition:transform .2s}
+.bk:active{transform:scale(.97)}
+.cv{flex:1;border-radius:var(--cvR);background:var(--c,#1e2c55);color:#fff8e2;padding:12px 10px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:inset 8px 0 0 -2px #0003,inset 10px 0 10px -8px #0006,var(--cvShadow);background-image:radial-gradient(#ffffff26 1px,#0000 1.5px);background-size:16px 16px;overflow:hidden;border:var(--cvBorder)}
+.cv b{font-family:Gaegu,sans-serif;font-size:25px;line-height:1;color:#ffc93c}
+.cv small{font-family:Gaegu,sans-serif;font-size:16px;line-height:1.1}
+.cv .pic{flex:1;width:86%;display:flex;align-items:center;justify-content:center;background:#fbf6ea;border-radius:50%;aspect-ratio:1;max-height:54%}
+.cv img{width:74%;mix-blend-mode:multiply}
+.cv i{font-style:normal;font-size:12px;color:#e7dcc2}
+.who-tag{margin-top:6px;text-align:center;font:700 15px Gaegu,sans-serif;color:var(--soft)}
+.new{position:absolute;top:-9px;right:-6px;z-index:2;background:var(--newBg);color:#fff;font:700 13px Gaegu,sans-serif;padding:2px 9px;border-radius:999px;transform:rotate(8deg)}
+
+/* 책장 */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:28px 20px;padding:0 12px;position:relative;margin:22px 0 54px}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:var(--shelfH,18px);border-radius:var(--shelfR,4px);background:var(--shelf);box-shadow:var(--shelfShadow)}
+.slot{aspect-ratio:3/4.2;border:2.5px dashed var(--slot);border-radius:var(--cvR);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font:19px/1.2 Gaegu,sans-serif;padding:10px}
+.count{text-align:center;color:var(--soft);font:20px Gaegu,sans-serif;margin:-20px 0 0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:30px 20px;padding:20px 6px}
+.fr{all:unset;cursor:pointer;background:#fbf6ea;padding:10px;border:8px solid var(--frame);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:var(--shadow)}
+.fr img{max-width:100%;max-height:100%;mix-blend-mode:multiply}
+.wall .slot{aspect-ratio:1}
+.empty{text-align:center;padding:30px 10px 0;color:var(--soft);font:21px/1.4 Gaegu,sans-serif}
+.empty .slot{max-width:150px;margin:0 auto 16px}
+
+/* ===== 아래 홈바 ===== */
+.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;padding:0 12px calc(var(--safeB) + 10px);pointer-events:none}
+.dock nav{pointer-events:auto;max-width:520px;margin:0 auto;height:var(--barH);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--barBg);border:var(--barBorder);border-radius:var(--barR);box-shadow:var(--barShadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock a,.dock button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--barInk);font:700 14px Gaegu,sans-serif;-webkit-tap-highlight-color:transparent;position:relative}
+.dock .ic{font-size:22px;line-height:1;width:44px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:999px;transition:background .2s,transform .2s}
+.dock [aria-current=page]{color:var(--barOn)}
+.dock [aria-current=page] .ic{background:var(--barPill);transform:translateY(-2px)}
+.dock a:focus-visible,.dock button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:14px}
+
+/* 읽기 화면 */
+#rd{position:fixed;inset:0;z-index:40;background:#0e1630;display:none;flex-direction:column}
+#rd.on{display:flex}
+#rd .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;z-index:2;pointer-events:none}
+#rd button{pointer-events:auto;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#0e1630b3;backdrop-filter:blur(6px);color:#fff;font:700 18px Gaegu,sans-serif;cursor:pointer}
+#rd .bar span{display:none}
+#rd iframe{flex:1;border:0;width:100%;height:100%;background:#16213e}
+#rd img.big{flex:1;object-fit:contain;width:100%;min-height:0;background:#fbf6ea;padding:64px 16px 16px}
+
+/* 설정 창 (기존 그대로, 테마 색만 따라감) */
+#set{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:#0006;backdrop-filter:blur(2px)}
+#set.on{display:flex}
+#set .card{width:100%;max-width:340px;max-height:100%;overflow:auto;background:var(--sheet);color:var(--sheetInk);border:var(--cardBorder);border-radius:20px;box-shadow:0 18px 40px #0005;padding:16px 18px 20px}
+#set h2{margin:0 0 10px;font:700 25px Gaegu,sans-serif;display:flex;align-items:center;justify-content:space-between}
+#set h2 button{border:0;background:transparent;color:inherit;font:700 22px Gaegu,sans-serif;min-height:40px;min-width:40px;cursor:pointer}
+#set .lbl{margin:0 0 8px;font:700 20px Gaegu,sans-serif}
+#set .lbl small{display:block;margin-top:2px;font:14px "Gowun Dodum",sans-serif;opacity:.7}
+.vol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vol button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--slot);border-radius:14px;background:transparent;color:inherit;font:700 18px Gaegu,sans-serif;cursor:pointer}
+.vol button i{font-style:normal;font-size:15px}
+.vol button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+#set hr{border:0;border-top:1px dashed var(--slot);margin:18px 0 12px}
+#set .sub{margin:0 0 10px;font-size:14px;opacity:.75}
+#bmreset{min-height:42px;padding:0 16px;border:1.5px solid var(--slot);border-radius:999px;background:transparent;color:inherit;font:700 16px Gaegu,sans-serif;cursor:pointer}
+.ver{text-align:center;font-size:12px;color:var(--soft);opacity:.6;margin:30px 0 0}
+
+/* ===== 시안 A · 밤하늘 그림책 ===== */
+[data-theme=night]{--bg:#141f3d;--bgimg:radial-gradient(circle at 20% 10%,#2a3d78 0,#0000 45%),radial-gradient(#ffffff30 1px,#0000 1.6px),radial-gradient(#ffd76a40 1.2px,#0000 2px);--bgsize:auto,23px 23px,61px 61px;
+ --ink:#fff6df;--soft:#aeb8d6;--accent:#ffc93c;--onAccent:#1b2547;--chip:#ffffff14;--card:linear-gradient(160deg,#25366b,#1b2850);--cardInk:#fff6df;--cardBorder:1px solid #ffffff1f;--r:20px;--shadow:0 10px 24px #0006;
+ --cvR:4px 10px 10px 4px;--cvShadow:0 8px 18px #0007;--cvBorder:0;--newBg:#ff6b5a;
+ --shelf:linear-gradient(#ffd77a,#c8902d);--shelfH:6px;--shelfR:6px;--shelfShadow:0 0 18px 3px #ffc93c66,0 14px 22px -6px #000a;--slot:#ffffff33;--frame:#c8902d;
+ --barBg:#0f1833cc;--barBorder:1px solid #ffffff1f;--barR:24px;--barShadow:0 10px 30px #000a;--barInk:#8e9abd;--barOn:#ffc93c;--barPill:#ffc93c26;
+ --sheet:#1d2a52;--sheetInk:#fff6df}
+/* ===== 시안 B · 파스텔 크레파스 ===== */
+[data-theme=pastel]{--bg:#fff5ef;--bgimg:radial-gradient(circle at 90% 0%,#ffd9e2 0,#0000 38%),radial-gradient(circle at 0% 60%,#d6f2e7 0,#0000 40%),radial-gradient(circle at 100% 100%,#fff0b8 0,#0000 35%);--bgsize:auto;
+ --ink:#4a3a55;--soft:#9a879f;--accent:#ff7f9f;--onAccent:#fff;--chip:#ffffffb3;--card:#fff;--cardInk:#4a3a55;--cardBorder:0;--r:26px;--shadow:0 10px 24px #e8a8b733;
+ --cvR:14px;--cvShadow:0 10px 18px #6a4a6a33;--cvBorder:0;--newBg:#ff7f9f;
+ --shelf:linear-gradient(#ffc6d3,#f7a4ba);--shelfH:16px;--shelfR:999px;--shelfShadow:0 10px 16px -6px #e78aa566;--slot:#e8c4cf;--frame:#ffc6d3;
+ --barBg:#ffffffe6;--barBorder:0;--barR:999px;--barShadow:0 12px 30px #d68ea433,0 2px 6px #0000000d;--barInk:#b9a6bd;--barOn:#ff6b91;--barPill:#ffe1e9;
+ --sheet:#fffaf7;--sheetInk:#4a3a55}
+[data-theme=pastel] .kid:nth-child(2){background:#eefaf5}
+[data-theme=pastel] .kid:nth-child(1){background:#fff7e0}
+/* ===== 시안 C · 연필 스케치북 ===== */
+[data-theme=sketch]{--bg:#fdfbf5;--bgimg:linear-gradient(#0000 31px,#9fb8d633 32px),linear-gradient(90deg,#0000 31px,#9fb8d61f 32px);--bgsize:32px 32px;
+ --ink:#33302b;--soft:#7d776c;--accent:#f0a81c;--onAccent:#33302b;--chip:#fff;--card:#fff;--cardInk:#33302b;--cardBorder:2.5px solid #33302b;--r:255px 18px 225px 18px/18px 225px 18px 255px;--shadow:4px 5px 0 #33302b22;
+ --cvR:6px 14px 12px 5px/10px 6px 14px 8px;--cvShadow:5px 6px 0 #33302b2b;--cvBorder:2.5px solid #33302b;--newBg:#e45a3c;
+ --shelf:repeating-linear-gradient(-55deg,#33302b 0 2px,#0000 2px 7px);--shelfH:12px;--shelfR:2px;--shelfShadow:inset 0 2px 0 #33302b,inset 0 -2px 0 #33302b;--slot:#a7a094;--frame:#33302b;
+ --barBg:#fffdf7f2;--barBorder:2.5px solid #33302b;--barR:22px 14px 24px 12px/14px 22px 12px 24px;--barShadow:4px 5px 0 #33302b2b;--barInk:#8f887b;--barOn:#33302b;--barPill:#ffd86b;
+ --sheet:#fffdf7;--sheetInk:#33302b}
+[data-theme=sketch] body,[data-theme=sketch] .hello{font-family:Gaegu,sans-serif;font-size:18px}
+[data-theme=sketch] h1 span{background:linear-gradient(transparent 58%,#ffd86b 58% 90%,transparent 90%);color:var(--ink)}
+[data-theme=sketch] .kid .face{border:2.5px solid #33302b}
+[data-theme=sketch] .kid:nth-child(1){transform:rotate(-1.2deg)}
+[data-theme=sketch] .kid:nth-child(2){transform:rotate(1deg)}
+[data-theme=sketch] .kid::before{content:"";position:absolute;top:-6px;left:50%;width:56px;height:18px;margin-left:-28px;background:#f6dd8fcc;transform:rotate(-4deg)}
+[data-theme=sketch] .who a i{border:2.5px solid #33302b}
+[data-theme=sketch] .who a[aria-current=page] i{background:#ffd86b;box-shadow:3px 3px 0 #33302b33}
+[data-theme=sketch] .tip{border:2px dashed #a7a094;background:#fff}
+@media(prefers-reduced-motion:reduce){.bk,.dock .ic,.who a i{transition:none}}
+</style></head><body>
+<div class="pick" id="pick" aria-label="시안 고르기">
+<button type="button" data-t="night">A 밤하늘</button><button type="button" data-t="pastel">B 파스텔</button><button type="button" data-t="sketch">C 스케치북</button>
+</div>
+<audio id="bgm" preload="auto"></audio>
+<div class="wrap">
+<header><div><p class="kick">아일라와 스텔라의 작은 서재</p><h1 id="ttl"></h1><p class="hello" id="hello"></p></div><nav class="who" id="who" aria-label="작가"></nav></header>
+<main id="view"></main>
+<p class="ver">새 디자인 시안 · 앱 버전 v3.0 미리보기</p>
+</div>
+<div class="dock"><nav id="dock" aria-label="아래 메뉴">
+<a href="#home" data-k="home"><span class="ic">🏠</span>홈</a>
+<a href="#stella-tales" data-k="tale"><span class="ic">📖</span>동화</a>
+<a href="#stella-comics" data-k="comic"><span class="ic">💬</span>만화</a>
+<a href="#stella-drawings" data-k="art"><span class="ic">🎨</span>그림</a>
+<button type="button" id="gear" aria-label="설정" aria-haspopup="dialog" aria-expanded="false"><span class="ic">⚙️</span>설정</button>
+</nav></div>
+<div id="rd" role="dialog" aria-modal="true" aria-label="그림책 읽기"><div class="bar"><button id="back">‹ 책장</button><span id="rt"></span></div><iframe id="fr" title="그림책"></iframe><img class="big" id="pic" alt="" hidden></div>
+<div id="set" role="dialog" aria-modal="true" aria-labelledby="settitle"><div class="card">
+<h2 id="settitle" aria-label="설정"><span>⚙️ 설정</span><button type="button" id="setx" aria-label="설정 닫기">✕</button></h2>
+<p class="lbl">배경음악 음량<small>고른 음량은 이 기기에 저장되고 책을 열어도 그대로예요. 소리를 켜고 끄는 것도 여기서 해요.</small></p>
+<div class="vol" id="vol" role="group" aria-label="배경음악 음량">
+<button type="button" data-v="0">끔<i>🔇</i></button>
+<button type="button" data-v="0.25">작게<i>🔈</i></button>
+<button type="button" data-v="0.55">보통<i>🔉</i></button>
+<button type="button" data-v="1">크게<i>🔊</i></button>
+</div>
+<hr>
+<p class="lbl">효과음(책장 넘김) 음량<small>책장을 넘길 때 나는 소리예요. 고른 음량은 이 기기에 저장되고 모든 책에 함께 적용돼요.</small></p>
+<div class="vol" id="sfx" role="group" aria-label="효과음(책장 넘김) 음량">
+<button type="button" data-v="0">끔<i>🔇</i></button>
+<button type="button" data-v="0.25">작게<i>🔈</i></button>
+<button type="button" data-v="0.55">보통<i>🔉</i></button>
+<button type="button" data-v="1">크게<i>🔊</i></button>
+</div>
+<hr>
+<p class="sub">모든 책의 '지난번 보던 쪽' 기억을 지울게요. 지금 읽던 책도 다음엔 처음부터 열려요.</p>
+<button type="button" id="bmreset">책갈피 모두 지우기</button>
+</div></div>
+<script>{
+// 시안 미리보기: 책·표지 경로는 저장소 루트 기준입니다(drafts/ 안에서 열면 ../ 를 붙임).
+const ROOT=location.pathname.indexOf('/drafts/')>=0?'../':'';window.ROOT=ROOT;
+const BUILD='draft3';
+const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9',f:'🌱'},{a:'stella',n:'스텔라',ac:'#ffc93c',f:'⭐'}];
+const items=[
+{id:'byeori',a:'stella',k:'tale',t:'사춘기 별이',s:'오늘도 힘들어',img:'covers/byeori.png',file:'books/byeori.html',c:'#1e2c55',d:'2026.12'},
+{id:'upa1',a:'ayla',k:'tale',t:'우파의 하루',s:'1편',img:'covers/upa1.png',file:'books/upa1.html',c:'#1f5563',d:'2026.12'},
+{id:'nalssi',a:'stella',k:'tale',t:'날씨',s:'하늘이 바쁜 날',img:'covers/nalssi.png',file:'books/nalssi.html',c:'#2a6a9e',d:'2026.12'}
+];
+const tabs=[{k:'tale',h:'tales',n:'동화'},{k:'comic',h:'comics',n:'만화'},{k:'art',h:'drawings',n:'그림'}];
+const word={tale:'동화',comic:'만화',art:'그림'};
+const per=matchMedia('(min-width:700px)').matches?4:2;
+const esc=v=>String(v).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const who=a=>authors.find(x=>x.a===a)||authors[0];
+const newest={};items.forEach(x=>newest[x.a]=x.id);
+const badge=b=>newest[b.a]===b.id?'<span class="new">새 작품</span>':'';
+const card=(b,tag)=>`<button class="bk" data-id="${esc(b.id)}" aria-label="${esc(b.t)} 열기">${badge(b)}<div class="cv" style="--c:${esc(b.c)}"><b>${esc(b.t)}</b><small>${esc(b.s||'')}</small><div class="pic"><img src="${ROOT+esc(b.img)}" alt=""></div><i>글·그림 ${esc(who(b.a).n)} · ${esc(b.d)}</i></div></button>`;
+const frame=b=>`<button class="fr" data-id="${esc(b.id)}" aria-label="${esc(b.t)} 크게 보기">${badge(b)}<img src="${ROOT+esc(b.img)}" alt=""></button>`;
+const $=id=>document.getElementById(id);
+const view=$('view'),ttl=$('ttl'),hello=$('hello'),whoEl=$('who'),dock=$('dock');
+let au='stella',cur='home';
+const hashOf=(a,k)=>a+'-'+tabs.find(t=>t.k===k).h;
+const greet=()=>{const h=new Date().getHours();return h<11?'좋은 아침이에요! 오늘은 누구 책을 볼까요?':h<18?'오늘은 누구 책을 볼까요?':'잠들기 전에 한 권 읽어 볼까요?'};
+const render=()=>{
+ dock.querySelectorAll('a').forEach(a=>{const k=a.dataset.k;if(k!=='home')a.href='#'+hashOf(au,k);a.toggleAttribute('aria-current',k===cur);if(k===cur)a.setAttribute('aria-current','page')});
+ if(cur==='home'){
+  ttl.innerHTML='작은 <span>서재</span>';hello.textContent=greet();whoEl.innerHTML='';
+  const kids=authors.map(x=>{const n=items.filter(i=>i.a===x.a).length;return `<a class="kid" href="#${x.a}-tales" style="--ac:${x.ac}"><span class="face">${x.f}</span><b>${esc(x.n)}</b><small>${esc(x.n)}의 책장 가기</small><em>${n}권</em></a>`}).join('');
+  const recent=items.slice().reverse().map(b=>`<div>${card(b)}<p class="who-tag">${esc(who(b.a).n)}</p></div>`).join('');
+  view.innerHTML=`<div class="kids">${kids}</div><div class="sec"><h2>새로 들어온 작품</h2><span>옆으로 밀어 보세요</span></div><div class="row">${recent}</div><p class="tip">✏️ 새 그림을 그리면 엄마 아빠에게 보여 주세요. 여기 책장에 꽂아 줄게요!</p>`;
+  return}
+ const A=who(au);ttl.innerHTML=`${esc(A.n)} <span>${word[cur]}</span>`;hello.textContent=`${A.n}가 직접 그린 ${word[cur]}이에요. 누르면 열려요.`;
+ whoEl.innerHTML=authors.map(x=>`<a href="#${hashOf(x.a,cur)}" style="--ac:${x.ac}" ${x.a===au?'aria-current="page"':''}><i>${x.f}</i>${esc(x.n)}</a>`).join('');
+ const list=items.filter(x=>x.a===au&&x.k===cur);
+ if(!list.length){view.innerHTML=`<div class="empty"><div class="slot">첫 ${word[cur]}<br>자리</div>아직 비어 있어요.<br>첫 ${word[cur]}을 기다리고 있어요!</div>`;return}
+ if(cur==='art'){view.innerHTML=`<div class="wall">${list.map(frame).join('')}<div class="slot">다음 그림<br>자리</div></div>`;return}
+ const c=list.map(b=>card(b));const total=Math.max(per,Math.ceil((c.length+1)/per)*per);
+ while(c.length<total)c.push(`<div class="slot">${c.length===list.length?'다음 '+word[cur]+'<br>자리':''}</div>`);
+ let h='';for(let i=0;i<c.length;i+=per)h+=`<div class="shelf">${c.slice(i,i+per).join('')}</div>`;
+ view.innerHTML=h+`<p class="count">지금까지 ${list.length}권</p>`};
+const rd=$('rd'),fr=$('fr'),pic=$('pic'),back=$('back');let prev='#home';
+const open=b=>{if(b.file){pic.hidden=true;fr.hidden=false;if(fr.dataset.f!==b.file){fr.src=ROOT+b.file;fr.dataset.f=b.file}}else{fr.hidden=true;pic.hidden=false;pic.src=ROOT+b.img}
+ rd.classList.add('on');document.body.style.overflow='hidden';back.focus()};
+const close=()=>{rd.classList.remove('on');document.body.style.overflow=''};
+const route=()=>{const h=location.hash.slice(1);const b=items.find(x=>x.id===h);
+ if(b){au=b.a;open(b);return}
+ close();prev='#'+(h||'home');
+ const m=h.match(/^([a-z0-9]+)-([a-z]+)$/),A=m&&authors.find(x=>x.a===m[1]),T=m&&tabs.find(x=>x.h===m[2]);
+ if(A&&T){au=A.a;cur=T.k}else cur='home';render();scrollTo(0,0)};
+view.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;location.hash=b.dataset.id});
+back.addEventListener('click',()=>{location.hash=prev});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rd.classList.contains('on'))location.hash=prev});
+addEventListener('hashchange',route);route();
+// 시안 바꾸기 (?t=night|pastel|sketch 로도 열 수 있음)
+const meta=document.querySelector('meta[name=theme-color]'),TC={night:'#141f3d',pastel:'#fff5ef',sketch:'#fdfbf5'};
+const setTheme=t=>{if(!TC[t])t='night';document.documentElement.dataset.theme=t;meta.content=TC[t];document.querySelectorAll('#pick [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
+document.getElementById('pick').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTheme(b.dataset.t)});
+const q=new URLSearchParams(location.search);setTheme(q.get('t')||'night');if(q.has('shot'))document.body.classList.add('shot');
+}
+</script>
+<script>{
+// 배경음악: 처음 손가락으로 누를 때 시작하고, 화면을 벗어나면 멈춘다.
+// 음량은 설정(⚙️)에서 끔·작게·보통·크게 네 단계로 고르고, 이 기기에 저장해 books/*.html도 같은 값을 따라갑니다.
+const BGM_KEY='little_library_bgm',VOL_KEY='little_library_bgm_vol';
+const VOLS=[0,.25,.55,1],DEF=.25;
+const readNum=(k,d)=>{try{const v=parseFloat(localStorage.getItem(k));return isFinite(v)?v:d}catch(e){return d}};
+const readOn=()=>{try{return localStorage.getItem(BGM_KEY)!=='0'}catch(e){return true}};
+const startVol=()=>{const v=readNum(VOL_KEY,DEF);return VOLS.indexOf(v)<0?DEF:v};
+let vol=readOn()?startVol():0;   // 서재를 꺼 두었으면 음량도 0에서 시작
+// 재생 목록: 열 때 시작 곡을 무작위로 고르고, 한 곡이 끝나면 방금 곡을 뺀 나머지 두 곡 중 하나를 무작위로 골라 이어 재생합니다.
+const BGM_LIST=['bgm.mp3','bgm2.mp3','bgm3.mp3'].map(f=>(window.ROOT||'')+f);let bgmIdx=Math.floor(Math.random()*BGM_LIST.length);
+const bgm=document.getElementById('bgm');bgm.src=BGM_LIST[bgmIdx];bgm.loop=false;bgm.volume=vol;
+const bgmPlay=()=>{if(!(vol>0))return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
+let bgmWoke=false;
+// 곡이 끝나면(ended) 방금 곡은 빼고 나머지 두 곡 중 하나를 무작위로 골라 이어서 재생합니다.
+const bgmNext=()=>{bgmIdx=(bgmIdx+1+Math.floor(Math.random()*(BGM_LIST.length-1)))%BGM_LIST.length;bgm.src=BGM_LIST[bgmIdx];bgm.volume=vol;
+ if(!(vol>0))return;const p=bgm.play();
+ if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{bgmWoke=false});else bgmWoke=true};
+bgm.addEventListener('ended',bgmNext);
+const bgmSave=()=>{try{localStorage.setItem(BGM_KEY,vol>0?'1':'0');localStorage.setItem(VOL_KEY,String(vol))}catch(e){}};
+const volBox=document.getElementById('vol');
+const bgmSync=()=>{volBox.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',parseFloat(b.dataset.v)===vol?'true':'false'))};
+// 음량 정하기: 고르는 순간 바꾸고 바로 들려 드린 뒤 저장합니다(끔이면 멈춤).
+const setVol=v=>{if(VOLS.indexOf(v)<0)v=DEF;vol=v;bgm.volume=v;bgmSave();bgmSync();
+ if(v>0){bgmWoke=false;bgmPlay()}else bgm.pause()};
+// 휴대폰은 손가락을 '뗄 때'만 소리를 허락한다: 재생이 실제로 시작된 뒤에만 깨운 것으로 치고, 실패하면 다음 터치에 다시 시도한다
+const bgmWake=()=>{if(bgmWoke||!(vol>0))return;const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
+['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,bgmWake,{capture:true}));
+// 열리자마자 한 번 시도: 홈 화면 앱 등 브라우저가 허락하면 터치 없이 재생, 아니면 첫 터치에서 재생
+if(document.visibilityState==='visible')bgmWake();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgm.pause();bgmWoke=false}else bgmWake()});
+// ---- 효과음(책장 넘김) 음량: 배경음악과 따로 고르고, books/*.html이 이 값을 읽어 그 크기로 넘김 소리를 냅니다.
+const SFX_KEY='little_library_sfx_vol',SFX_DEF=.55;   // 저장값이 없으면 '보통'(0.55)
+const sfxBox=document.getElementById('sfx');
+const readSfx=()=>{try{const raw=localStorage.getItem(SFX_KEY);if(raw===null)return SFX_DEF;const v=parseFloat(raw);return VOLS.indexOf(v)<0?SFX_DEF:v}catch(e){return SFX_DEF}};
+let sfx=readSfx();
+const sfxSync=()=>{sfxBox.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',parseFloat(b.dataset.v)===sfx?'true':'false'))};
+// 미리듣기: 책장 넘김과 비슷한 짧은 '사각' 소리를 그 크기로 바로 들려 줍니다.
+let sctx=null;
+const sfxPreview=()=>{if(!(sfx>0))return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!sctx||sctx.state==='closed')sctx=new AC();
+  if(sctx.state!=='running')sctx.resume().catch(()=>{});
+  const t=sctx.currentTime,d=.24,n=Math.ceil(sctx.sampleRate*d),buf=sctx.createBuffer(1,n,sctx.sampleRate),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++){const p=i/n;ch[i]=(Math.random()*2-1)*Math.pow(1-p,2.6)*Math.min(1,p*20)}
+  const src=sctx.createBufferSource();src.buffer=buf;
+  const bp=sctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=.7;
+  bp.frequency.setValueAtTime(1500,t);bp.frequency.exponentialRampToValueAtTime(4800,t+d);
+  const g=sctx.createGain();g.gain.value=sfx*.9;
+  src.connect(bp).connect(g).connect(sctx.destination);src.start(t);src.stop(t+d+.03)
+ }catch(e){}};
+// 고르는 순간 저장하고 바로 들려 드립니다. 예전에 책에서 꺼 두었던 기억(bookSound)이 남아 있어도 이 설정을 따르게 지웁니다.
+const setSfx=v=>{if(VOLS.indexOf(v)<0)v=SFX_DEF;sfx=v;
+ try{localStorage.setItem(SFX_KEY,String(v))}catch(e){}
+ if(v>0){try{localStorage.removeItem('bookSound')}catch(e){}}
+ sfxSync();sfxPreview()};
+addEventListener('storage',e=>{if(!e.key||e.key===SFX_KEY){sfx=readSfx();sfxSync()}});
+// ---- ⚙️ 설정 창
+const setEl=document.getElementById('set'),gear=document.getElementById('gear'),setX=document.getElementById('setx'),bmReset=document.getElementById('bmreset');
+let setOpen=false,prevOver='';
+const setShow=()=>{if(setOpen)return;setOpen=true;prevOver=document.body.style.overflow;setEl.classList.add('on');gear.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';bgmSync();sfx=readSfx();sfxSync();try{setX.focus({preventScroll:true})}catch(e){}};
+const setHide=()=>{if(!setOpen)return;setOpen=false;setEl.classList.remove('on');gear.setAttribute('aria-expanded','false');document.body.style.overflow=prevOver;try{gear.focus({preventScroll:true})}catch(e){}};
+gear.addEventListener('click',e=>{e.stopPropagation();setOpen?setHide():setShow()});
+setX.addEventListener('click',e=>{e.stopPropagation();setHide()});
+setEl.addEventListener('click',e=>{if(e.target===setEl)setHide()});
+volBox.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();setVol(parseFloat(b.dataset.v))});
+sfxBox.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();setSfx(parseFloat(b.dataset.v))});
+document.addEventListener('keydown',e=>{if(!setOpen)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setHide();return}
+ if(e.key==='Tab')return;
+ e.stopPropagation()},true);
+// 책갈피 초기화: 모든 책의 '지난번 보던 쪽'을 한 번에 지웁니다(한 번 더 물어봄).
+bmReset.addEventListener('click',()=>{
+ if(!confirm('모든 책의 지난번 보던 쪽 기억을 지울까요? 지금 읽던 책도 다음엔 처음부터 열려요.'))return;
+ let n=0;try{Object.keys(localStorage).forEach(k=>{if(k.indexOf('little_library_page:')===0){localStorage.removeItem(k);n++}})}catch(e){}
+ bmReset.textContent=n?'책갈피를 지웠어요 ✓':'지울 책갈피가 없어요';
+ bmReset.disabled=true;setTimeout(()=>{bmReset.textContent='책갈피 모두 지우기';bmReset.disabled=false},1800)});
+bgmSync();sfxSync();
+}
+</script>
+</body></html>
