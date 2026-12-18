@@ -3,11 +3,11 @@
 <title>아일라와 스텔라의 작은 서재</title>
 <meta name="theme-color" content="#f8f4e9">
 <meta name="color-scheme" content="light">
-<link rel="manifest" href="manifest.webmanifest?v=20261218093000">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218093000">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218093000">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218093000">
-<link rel="shortcut icon" href="icon.png?v=20261218093000">
+<link rel="manifest" href="manifest.webmanifest?v=20261218091600">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218091600">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218091600">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218091600">
+<link rel="shortcut icon" href="icon.png?v=20261218091600">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="작은 서재">
@@ -113,13 +113,21 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <button type="button" data-v="1">크게<i>🔊</i></button>
 </div>
 <hr>
+<p class="lbl">효과음(책장 넘김) 음량<small>책장을 넘길 때 나는 소리예요. 고른 음량은 이 기기에 저장되고 모든 책에 함께 적용돼요.</small></p>
+<div class="vol" id="sfx" role="group" aria-label="효과음(책장 넘김) 음량">
+<button type="button" data-v="0">끔<i>🔇</i></button>
+<button type="button" data-v="0.25">작게<i>🔈</i></button>
+<button type="button" data-v="0.55">보통<i>🔉</i></button>
+<button type="button" data-v="1">크게<i>🔊</i></button>
+</div>
+<hr>
 <p class="sub">모든 책의 '지난번 보던 쪽' 기억을 지울게요. 지금 읽던 책도 다음엔 처음부터 열려요.</p>
 <button type="button" id="bmreset">책갈피 모두 지우기</button>
 </div></div>
 <script>{
 // BUILD stamp: change on every publish so phones fetch fresh book files instead of cached ones.
 // sw.js의 VERSION도 같은 값으로 맞춥니다.
-const BUILD='20261218093000';
+const BUILD='20261218091600';
 // 작가(아이): id, 필명(책에 보이는 이름), 점 색. 실명은 쓰지 않습니다.
 const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9'},{a:'stella',n:'스텔라',ac:'#ffc93c'}];
 // 새 작품은 여기에 한 줄 추가합니다. a=작가 id, k=tale(동화)|comic(만화)|art(그림)
@@ -211,15 +219,42 @@ const bgmWake=e=>{if(bgmWoke||!(vol>0))return;const t=e&&e.target;if(t&&t.closes
 // 열리자마자 한 번 시도: 홈 화면 앱 등 브라우저가 허락하면 터치 없이 재생, 아니면 첫 터치에서 재생
 if(document.visibilityState==='visible')bgmWake();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgm.pause();bgmWoke=false}else bgmWake()});
+// ---- 효과음(책장 넘김) 음량: 배경음악과 따로 고르고, books/*.html이 이 값을 읽어 그 크기로 넘김 소리를 냅니다.
+const SFX_KEY='little_library_sfx_vol',SFX_DEF=.55;   // 저장값이 없으면 '보통'(0.55)
+const sfxBox=document.getElementById('sfx');
+const readSfx=()=>{try{const raw=localStorage.getItem(SFX_KEY);if(raw===null)return SFX_DEF;const v=parseFloat(raw);return VOLS.indexOf(v)<0?SFX_DEF:v}catch(e){return SFX_DEF}};
+let sfx=readSfx();
+const sfxSync=()=>{sfxBox.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',parseFloat(b.dataset.v)===sfx?'true':'false'))};
+// 미리듣기: 책장 넘김과 비슷한 짧은 '사각' 소리를 그 크기로 바로 들려 줍니다.
+let sctx=null;
+const sfxPreview=()=>{if(!(sfx>0))return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!sctx||sctx.state==='closed')sctx=new AC();
+  if(sctx.state!=='running')sctx.resume().catch(()=>{});
+  const t=sctx.currentTime,d=.24,n=Math.ceil(sctx.sampleRate*d),buf=sctx.createBuffer(1,n,sctx.sampleRate),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++){const p=i/n;ch[i]=(Math.random()*2-1)*Math.pow(1-p,2.6)*Math.min(1,p*20)}
+  const src=sctx.createBufferSource();src.buffer=buf;
+  const bp=sctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=.7;
+  bp.frequency.setValueAtTime(1500,t);bp.frequency.exponentialRampToValueAtTime(4800,t+d);
+  const g=sctx.createGain();g.gain.value=sfx*.9;
+  src.connect(bp).connect(g).connect(sctx.destination);src.start(t);src.stop(t+d+.03)
+ }catch(e){}};
+// 고르는 순간 저장하고 바로 들려 드립니다. 음량을 켜면 책의 🔇도 함께 풀어 그 책들도 이 음량으로 넘깁니다.
+const setSfx=v=>{if(VOLS.indexOf(v)<0)v=SFX_DEF;sfx=v;
+ try{localStorage.setItem(SFX_KEY,String(v))}catch(e){}
+ if(v>0){try{localStorage.removeItem('bookSound')}catch(e){}}
+ sfxSync();sfxPreview()};
+addEventListener('storage',e=>{if(!e.key||e.key===SFX_KEY){sfx=readSfx();sfxSync()}});
 // ---- ⚙️ 설정 창
 const setEl=document.getElementById('set'),gear=document.getElementById('gear'),setX=document.getElementById('setx'),bmReset=document.getElementById('bmreset');
 let setOpen=false,prevOver='';
-const setShow=()=>{if(setOpen)return;setOpen=true;prevOver=document.body.style.overflow;setEl.classList.add('on');gear.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';bgmSync();try{setX.focus({preventScroll:true})}catch(e){}};
+const setShow=()=>{if(setOpen)return;setOpen=true;prevOver=document.body.style.overflow;setEl.classList.add('on');gear.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';bgmSync();sfx=readSfx();sfxSync();try{setX.focus({preventScroll:true})}catch(e){}};
 const setHide=()=>{if(!setOpen)return;setOpen=false;setEl.classList.remove('on');gear.setAttribute('aria-expanded','false');document.body.style.overflow=prevOver;try{gear.focus({preventScroll:true})}catch(e){}};
 gear.addEventListener('click',e=>{e.stopPropagation();setOpen?setHide():setShow()});
 setX.addEventListener('click',e=>{e.stopPropagation();setHide()});
 setEl.addEventListener('click',e=>{if(e.target===setEl)setHide()});
 volBox.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();setVol(parseFloat(b.dataset.v))});
+sfxBox.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;e.stopPropagation();setSfx(parseFloat(b.dataset.v))});
 document.addEventListener('keydown',e=>{if(!setOpen)return;
  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setHide();return}
  if(e.key==='Tab')return;
@@ -230,7 +265,7 @@ bmReset.addEventListener('click',()=>{
  let n=0;try{Object.keys(localStorage).forEach(k=>{if(k.indexOf('little_library_page:')===0){localStorage.removeItem(k);n++}})}catch(e){}
  bmReset.textContent=n?'책갈피를 지웠어요 ✓':'지울 책갈피가 없어요';
  bmReset.disabled=true;setTimeout(()=>{bmReset.textContent='책갈피 모두 지우기';bmReset.disabled=false},1800)});
-bgmSync();
+bgmSync();sfxSync();
 }
 </script>
 <script>{

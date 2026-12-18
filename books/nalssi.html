@@ -133,6 +133,11 @@ const n=book.querySelectorAll('.page').length;
 // ---- page-turn sound (Web Audio). Survives backgrounding: the context is resumed on return and on every touch.
 let ctx=null,bufs=[],on=true,loading=null,last=-1,stale=false;
 try{on=localStorage.getItem('bookSound')!=='off'}catch(e){}
+// 효과음(책장 넘김) 음량: 서재(⚙️ 설정)에서 고른 4단계를 그대로 따라갑니다(없으면 '보통' 0.55, 0이면 무음).
+const SFX_KEY='little_library_sfx_vol',SFX_DEF=.55;
+const readSfx=()=>{try{const raw=localStorage.getItem(SFX_KEY);if(raw===null)return SFX_DEF;const v=parseFloat(raw);return isFinite(v)&&v>=0&&v<=1?v:SFX_DEF}catch(e){return SFX_DEF}};
+let sv=readSfx();
+const audible=()=>on&&sv>0;
 const raws=[...document.querySelectorAll('.flipsnd')].map(e=>Uint8Array.from(atob(e.textContent.trim()),ch=>ch.charCodeAt(0)).buffer);
 const AC=window.AudioContext||window.webkitAudioContext;
 // decoded buffers are kept and reused by every new context, so a fresh context can play at once
@@ -141,20 +146,23 @@ const unlock=()=>{try{const s=ctx.createBufferSource();s.buffer=ctx.createBuffer
 // iPhone: after the app goes to the background the old context can stay silent even when it says 'running',
 // and it may only be restarted inside a real tap (touchend/click, not touchstart). So on the first tap after
 // coming back, a new context is made and unlocked.
-const wake=e=>{if(!on)return;const tap=!!(e&&e.isTrusted&&/^(touchend|pointerup|click|keydown|mousedown)$/.test(e.type));
+const wake=e=>{if(!audible())return;const tap=!!(e&&e.isTrusted&&/^(touchend|pointerup|click|keydown|mousedown)$/.test(e.type));
  if(!ctx||ctx.state==='closed'||(stale&&tap))mk();
  if(ctx.state!=='running')ctx.resume().catch(()=>{});
  if(tap)unlock()};
-const play=async()=>{if(!on)return;if(!ctx||ctx.state==='closed')mk();if(ctx.state!=='running')ctx.resume().catch(()=>{});
+const play=async()=>{sv=readSfx();if(!audible())return;if(!ctx||ctx.state==='closed')mk();if(ctx.state!=='running')ctx.resume().catch(()=>{});
  if(!bufs.length)await loading;if(!bufs.length)return;
  if(ctx.state!=='running'){try{await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,400))])}catch(e){}}
  if(ctx.state!=='running'){stale=true;return}
- const s=ctx.createBufferSource(),g=ctx.createGain();let k=Math.floor(Math.random()*bufs.length);if(bufs.length>1&&k===last)k=(k+1)%bufs.length;last=k;s.buffer=bufs[k];s.playbackRate.value=.97+Math.random()*.06;g.gain.value=1;s.connect(g).connect(ctx.destination);s.start()};
+ const s=ctx.createBufferSource(),g=ctx.createGain();let k=Math.floor(Math.random()*bufs.length);if(bufs.length>1&&k===last)k=(k+1)%bufs.length;last=k;s.buffer=bufs[k];s.playbackRate.value=.97+Math.random()*.06;g.gain.value=sv;s.connect(g).connect(ctx.destination);s.start()};
 ['pointerdown','touchstart','touchend','pointerup','click','keydown'].forEach(t=>addEventListener(t,wake,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){stale=true;try{ctx&&ctx.suspend()}catch(e){}}else wake()});
-addEventListener('pagehide',()=>{stale=true});addEventListener('pageshow',e=>{if(e.persisted)stale=true;wake()});addEventListener('blur',()=>{stale=true});addEventListener('focus',()=>wake());
-const setS=()=>{sb.textContent=on?'🔊':'🔇';sb.setAttribute('aria-label',on?'소리 끄기':'소리 켜기')};
-sb.addEventListener('click',()=>{on=!on;try{localStorage.setItem('bookSound',on?'on':'off')}catch(e){};setS();if(on)wake()});setS();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){stale=true;try{ctx&&ctx.suspend()}catch(e){}}else{sv=readSfx();setS();wake()}});
+addEventListener('pagehide',()=>{stale=true});addEventListener('pageshow',e=>{if(e.persisted)stale=true;wake()});addEventListener('blur',()=>{stale=true});addEventListener('focus',()=>{sv=readSfx();setS();wake()});
+const setS=()=>{const a=audible();sb.textContent=a?'🔊':'🔇';sb.setAttribute('aria-label',a?'소리 끄기':'소리 켜기')};
+// 🔇/🔊 버튼: 이 책만 잠깐 끄고 켭니다. 서재에서 '끔'으로 두었어도 여기서 켜면 '보통'으로 되돌려 소리를 냅니다.
+sb.addEventListener('click',()=>{if(audible()){on=false}else{on=true;if(!(sv>0)){sv=SFX_DEF;try{localStorage.setItem(SFX_KEY,String(sv))}catch(e){}}}try{localStorage.setItem('bookSound',on?'on':'off')}catch(e){};setS();if(audible())wake()});setS();
+// 서재의 ⚙️ 설정에서 효과음 음량을 바꾸면 이 책도 바로 따라갑니다.
+addEventListener('storage',e=>{if(!e.key||e.key===SFX_KEY){sv=readSfx();setS()}});
 // ---- page curl
 // ---- 마지막 읽은 쪽 기억(책갈피): 책 이름별로 이 기기에 남겨 두었다가 다시 열면 그 쪽부터 폅니다.
 const BID=((location.pathname.match(/([^\/]+)\.html$/)||[])[1]||'book').replace(/[^\w-]/g,'')||'book';
