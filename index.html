@@ -3,11 +3,11 @@
 <title>아일라와 스텔라의 작은 서재</title>
 <meta name="theme-color" content="#f8f4e9">
 <meta name="color-scheme" content="light">
-<link rel="manifest" href="manifest.webmanifest?v=20261218091600">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218091600">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218091600">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218091600">
-<link rel="shortcut icon" href="icon.png?v=20261218091600">
+<link rel="manifest" href="manifest.webmanifest?v=20261218094000">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218094000">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218094000">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218094000">
+<link rel="shortcut icon" href="icon.png?v=20261218094000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="작은 서재">
@@ -66,7 +66,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 .wall .slot{aspect-ratio:1}
 #rd img.big{flex:1;object-fit:contain;width:100%;min-height:0;background:#fbf6ea;padding:64px 16px 16px}
 @media(prefers-reduced-motion:reduce){#rd{animation:none}.bk{transition:none}.bk:hover{transform:none}}
-/* 우측 상단 버튼(⚙️ 설정·🎵 배경음악): 아이폰 노치 여백을 비켜 놓습니다 */
+/* 우측 상단 ⚙️ 설정 버튼: 아이폰 노치 여백을 비켜 놓습니다. 소리는 모두 이 설정 창 안에서 정합니다. */
 .hud{position:fixed;z-index:11;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);display:flex;align-items:center;gap:8px}
 .hud button{width:40px;height:40px;min-height:40px;min-width:40px;padding:0;border:2px solid var(--wood2);border-radius:50%;background:#fff8e8;color:var(--ink);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px #0002;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .hud button:active{transform:scale(.92)}
@@ -105,7 +105,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <div id="rd" role="dialog" aria-modal="true" aria-label="그림책 읽기"><div class="bar"><button id="back">‹ 책장</button><span id="rt"></span></div><iframe id="fr" title="그림책"></iframe><img class="big" id="pic" alt="" hidden></div>
 <div id="set" role="dialog" aria-modal="true" aria-labelledby="settitle"><div class="card">
 <h2 id="settitle" aria-label="설정"><span>⚙️ 설정</span><button type="button" id="setx" aria-label="설정 닫기">✕</button></h2>
-<p class="lbl">배경음악 음량<small>고른 음량은 이 기기에 저장되고 책을 열어도 그대로예요.</small></p>
+<p class="lbl">배경음악 음량<small>고른 음량은 이 기기에 저장되고 책을 열어도 그대로예요. 소리를 켜고 끄는 것도 여기서 해요.</small></p>
 <div class="vol" id="vol" role="group" aria-label="배경음악 음량">
 <button type="button" data-v="0">끔<i>🔇</i></button>
 <button type="button" data-v="0.25">작게<i>🔈</i></button>
@@ -127,7 +127,7 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <script>{
 // BUILD stamp: change on every publish so phones fetch fresh book files instead of cached ones.
 // sw.js의 VERSION도 같은 값으로 맞춥니다.
-const BUILD='20261218091600';
+const BUILD='20261218094000';
 // 작가(아이): id, 필명(책에 보이는 이름), 점 색. 실명은 쓰지 않습니다.
 const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9'},{a:'stella',n:'스텔라',ac:'#ffc93c'}];
 // 새 작품은 여기에 한 줄 추가합니다. a=작가 id, k=tale(동화)|comic(만화)|art(그림)
@@ -186,35 +186,23 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 <script>{
 // 배경음악: 처음 손가락으로 누를 때 시작하고, 화면을 벗어나면 멈춘다.
 // 음량은 설정(⚙️)에서 끔·작게·보통·크게 네 단계로 고르고, 이 기기에 저장해 books/*.html도 같은 값을 따라갑니다.
-const BGM_KEY='little_library_bgm',VOL_KEY='little_library_bgm_vol',LAST_KEY='little_library_bgm_last';
+const BGM_KEY='little_library_bgm',VOL_KEY='little_library_bgm_vol';
 const VOLS=[0,.25,.55,1],DEF=.25;
 const readNum=(k,d)=>{try{const v=parseFloat(localStorage.getItem(k));return isFinite(v)?v:d}catch(e){return d}};
 const readOn=()=>{try{return localStorage.getItem(BGM_KEY)!=='0'}catch(e){return true}};
 const startVol=()=>{const v=readNum(VOL_KEY,DEF);return VOLS.indexOf(v)<0?DEF:v};
 let vol=readOn()?startVol():0;   // 서재를 꺼 두었으면 음량도 0에서 시작
-let lastVol=readNum(LAST_KEY,0);if(!(lastVol>0&&lastVol<=1))lastVol=0;
 const bgm=document.getElementById('bgm');bgm.loop=true;bgm.volume=vol;
 const bgmPlay=()=>{if(!(vol>0))return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
-const bgmSave=()=>{try{localStorage.setItem(BGM_KEY,vol>0?'1':'0');localStorage.setItem(VOL_KEY,String(vol));if(vol>0)localStorage.setItem(LAST_KEY,String(vol))}catch(e){}};
-const hud=document.getElementById('hud');
-const bgmBtn=document.createElement('button');
-bgmBtn.type='button';bgmBtn.className='bgmt';
-hud.appendChild(bgmBtn);
+const bgmSave=()=>{try{localStorage.setItem(BGM_KEY,vol>0?'1':'0');localStorage.setItem(VOL_KEY,String(vol))}catch(e){}};
 const volBox=document.getElementById('vol');
-const bgmSync=()=>{const on=vol>0;
- bgmBtn.textContent=on?'🎵':'🔇';
- bgmBtn.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기');
- bgmBtn.setAttribute('aria-pressed',on?'true':'false');bgmBtn.title=bgmBtn.getAttribute('aria-label');
- bgmBtn.classList.toggle('off',!on);
- volBox.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',parseFloat(b.dataset.v)===vol?'true':'false'))};
+const bgmSync=()=>{volBox.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',parseFloat(b.dataset.v)===vol?'true':'false'))};
 // 음량 정하기: 고르는 순간 바꾸고 바로 들려 드린 뒤 저장합니다(끔이면 멈춤).
-const setVol=v=>{if(VOLS.indexOf(v)<0)v=DEF;if(v>0)lastVol=v;vol=v;bgm.volume=v;bgmSave();bgmSync();
+const setVol=v=>{if(VOLS.indexOf(v)<0)v=DEF;vol=v;bgm.volume=v;bgmSave();bgmSync();
  if(v>0){bgmWoke=false;bgmPlay()}else bgm.pause()};
-// 🎵 버튼: 누르면 끄고(🔇), 다시 누르면 이전 음량(기억이 없으면 '보통')으로 되돌립니다.
-bgmBtn.addEventListener('click',()=>{if(vol>0){lastVol=vol;setVol(0)}else setVol(lastVol>0?lastVol:.55)});
 let bgmWoke=false;
 // 휴대폰은 손가락을 '뗄 때'만 소리를 허락한다: 재생이 실제로 시작된 뒤에만 깨운 것으로 치고, 실패하면 다음 터치에 다시 시도한다
-const bgmWake=e=>{if(bgmWoke||!(vol>0))return;const t=e&&e.target;if(t&&t.closest&&t.closest('.bgmt'))return;const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
+const bgmWake=()=>{if(bgmWoke||!(vol>0))return;const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
 ['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,bgmWake,{capture:true}));
 // 열리자마자 한 번 시도: 홈 화면 앱 등 브라우저가 허락하면 터치 없이 재생, 아니면 첫 터치에서 재생
 if(document.visibilityState==='visible')bgmWake();
@@ -239,7 +227,7 @@ const sfxPreview=()=>{if(!(sfx>0))return;
   const g=sctx.createGain();g.gain.value=sfx*.9;
   src.connect(bp).connect(g).connect(sctx.destination);src.start(t);src.stop(t+d+.03)
  }catch(e){}};
-// 고르는 순간 저장하고 바로 들려 드립니다. 음량을 켜면 책의 🔇도 함께 풀어 그 책들도 이 음량으로 넘깁니다.
+// 고르는 순간 저장하고 바로 들려 드립니다. 예전에 책에서 꺼 두었던 기억(bookSound)이 남아 있어도 이 설정을 따르게 지웁니다.
 const setSfx=v=>{if(VOLS.indexOf(v)<0)v=SFX_DEF;sfx=v;
  try{localStorage.setItem(SFX_KEY,String(v))}catch(e){}
  if(v>0){try{localStorage.removeItem('bookSound')}catch(e){}}
