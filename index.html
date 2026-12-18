@@ -1,110 +1,156 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>아일라와 스텔라의 작은 서재</title>
-<meta name="theme-color" content="#f8f4e9">
+<meta name="theme-color" content="#141f3d">
 <meta name="color-scheme" content="light">
-<link rel="manifest" href="manifest.webmanifest?v=20261218104543">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218104543">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218104543">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218104543">
-<link rel="shortcut icon" href="icon.png?v=20261218104543">
+<link rel="manifest" href="manifest.webmanifest?v=20261218070614">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261218070614">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261218070614">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261218070614">
+<link rel="shortcut icon" href="icon.png?v=20261218070614">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="작은 서재">
-<meta name="claude:search" content="아일라와 스텔라의 작은 서재. 두 아이가 직접 그린 동화, 만화, 그림을 아일라 책장과 스텔라 책장으로 나눠 모아 두는 책장. 작가를 고른 뒤 동화·만화·그림 탭에서 고르고, 나무 선반 위 표지를 누르면 책이 열려 손가락으로 밀어 넘겨 볼 수 있으며 그림은 액자로 걸려 크게 볼 수 있습니다. 따뜻한 나무색과 크림색 벽, 손글씨 느낌 글씨. 그림책 서재, 동화책 모음집.">
+<meta name="claude:search" content="아일라와 스텔라의 작은 서재. 두 아이가 직접 그린 동화, 만화, 그림을 아일라 책장과 스텔라 책장으로 나눠 모아 두는 책장. 작가를 고른 뒤 동화·만화·그림 탭에서 고르고, 나무 선반 위 표지를 누르면 책이 열려 손가락으로 밀어 넘겨 볼 수 있으며 그림은 액자로 걸려 크게 볼 수 있습니다. 별이 뜬 남색 밤하늘 배경에 금빛 선반, 손글씨 느낌 글씨, 아래쪽 홈바(홈·동화·만화·그림·설정). 그림책 서재, 동화책 모음집.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--wall:#f6ead3;--ink:#3b2a1d;--soft:#8a6f55;--wood:#b9773d;--wood2:#8f5527;--star:#ffc93c}
+/* ===== 시안 공통 뼈대 ===== */
+:root{--barH:68px;--safeB:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--wall);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(#0000000a 1px,#0000 1.5px);background-size:14px 14px}
-header{max-width:900px;margin:0 auto;padding:34px 20px 8px;text-align:center}
-h1{font-family:Gaegu,sans-serif;font-size:46px;line-height:1.05;margin:0}
-h1 span{color:var(--star);text-shadow:0 0 1px var(--wood2)}
-header p{margin:6px 0 0;color:var(--soft);font-size:16px}
-header .kick{margin:0 0 6px;font:700 22px Gaegu,sans-serif;color:var(--wood2)}
-main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:30px 22px;padding:0 14px;position:relative;margin-bottom:58px}
-.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:22px;border-radius:3px;background:linear-gradient(var(--wood),var(--wood2));box-shadow:0 10px 16px -6px #0006}
-.bk{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4.2;align-self:end;transition:transform .2s}
-.bk:hover{transform:translateY(-6px) rotate(-1deg)}
-.bk:focus-visible{outline:3px solid var(--star);outline-offset:4px;border-radius:6px}
-.cv{flex:1;border-radius:4px 10px 10px 4px;background:var(--c,#1e2c55);color:#fff8e2;padding:12px 10px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:inset 8px 0 0 -2px #0003,inset 10px 0 10px -8px #0006,0 6px 12px #0005;background-image:radial-gradient(#ffffff26 1px,#0000 1.5px);background-size:16px 16px;overflow:hidden}
-.cv b{font-family:Gaegu,sans-serif;font-size:27px;line-height:1;color:var(--star)}
-.cv small{font-family:Gaegu,sans-serif;font-size:17px;line-height:1.1}
-.cv .pic{flex:1;width:86%;display:flex;align-items:center;justify-content:center;background:#fbf6ea;border-radius:50%;aspect-ratio:1;max-height:54%;box-shadow:0 0 18px #ffc93c55}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--barH) + var(--safeB) + 24px);background-image:var(--bgimg);background-size:var(--bgsize,auto);background-attachment:fixed}
+button{font-family:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+
+
+
+/* 머리 */
+header{padding:calc(env(safe-area-inset-top,0px) + 22px) 0 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.kick{margin:0;font:700 17px Gaegu,sans-serif;color:var(--soft)}
+h1{margin:0;font:700 38px/1.05 Gaegu,sans-serif;color:var(--ink)}
+h1 span{color:var(--accent)}
+.hello{margin:4px 0 0;color:var(--soft);font-size:15px}
+
+/* 작가 고르기: 동그란 얼굴 두 개 */
+.who{display:flex;gap:8px;flex:none}
+.who a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--soft);font:700 14px Gaegu,sans-serif}
+.who a i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;background:var(--chip);border:3px solid transparent;transition:transform .15s}
+.who a[aria-current=page]{color:var(--ink)}
+.who a[aria-current=page] i{border-color:var(--ac);transform:scale(1.08);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ac)}
+
+/* 홈: 인사 + 두 아이 카드 + 새로 들어온 작품 */
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.kid{all:unset;cursor:pointer;position:relative;padding:16px 14px 14px;border-radius:var(--r);background:var(--card);color:var(--cardInk);box-shadow:var(--shadow);overflow:hidden;border:var(--cardBorder)}
+.kid .face{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--ac)}
+.kid b{display:block;margin-top:10px;font:700 26px/1 Gaegu,sans-serif}
+.kid small{display:block;margin-top:4px;font-size:13px;opacity:.8}
+.kid em{position:absolute;right:12px;top:14px;font:700 15px Gaegu,sans-serif;font-style:normal;opacity:.85}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 10px}
+.sec h2{margin:0;font:700 25px Gaegu,sans-serif}
+.sec span{font-size:13px;color:var(--soft)}
+.row{display:flex;gap:16px;overflow-x:auto;padding:12px 8px 18px;margin:0 -8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row>div{flex:none;width:138px;scroll-snap-align:start}
+.row .bk{width:100%}
+.row .cv b{font-size:21px}
+.row .cv i{display:none}
+body{word-break:keep-all}
+.tip{margin:8px 0 0;padding:14px 16px;border-radius:var(--r);background:var(--chip);font:18px/1.35 Gaegu,sans-serif;color:var(--ink)}
+
+/* 책 표지 */
+.bk{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;aspect-ratio:3/4.2;transition:transform .2s}
+.bk:active{transform:scale(.97)}
+.cv{flex:1;border-radius:var(--cvR);background:var(--c,#1e2c55);color:#fff8e2;padding:12px 10px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:inset 8px 0 0 -2px #0003,inset 10px 0 10px -8px #0006,var(--cvShadow);background-image:radial-gradient(#ffffff26 1px,#0000 1.5px);background-size:16px 16px;overflow:hidden;border:var(--cvBorder)}
+.cv b{font-family:Gaegu,sans-serif;font-size:25px;line-height:1;color:#ffc93c}
+.cv small{font-family:Gaegu,sans-serif;font-size:16px;line-height:1.1}
+.cv .pic{flex:1;width:86%;display:flex;align-items:center;justify-content:center;background:#fbf6ea;border-radius:50%;aspect-ratio:1;max-height:54%}
 .cv img{width:74%;mix-blend-mode:multiply}
-.cv i{font-style:normal;font-size:13px;color:#e7dcc2}
-.new{position:absolute;top:-10px;right:-6px;background:#e0533a;color:#fff;font:700 14px Gaegu,sans-serif;padding:2px 9px;border-radius:999px;transform:rotate(8deg)}
-.bk{position:relative}
-.slot{aspect-ratio:3/4.2;border:2.5px dashed #c9a983;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-family:Gaegu,sans-serif;font-size:19px;line-height:1.2;padding:10px}
-.count{text-align:center;color:var(--soft);font-family:Gaegu,sans-serif;font-size:20px;margin:-20px 0 0}
-#rd{position:fixed;inset:0;z-index:9;background:#0e1630;display:none;flex-direction:column}
+.cv i{font-style:normal;font-size:12px;color:#e7dcc2}
+.who-tag{margin-top:6px;text-align:center;font:700 15px Gaegu,sans-serif;color:var(--soft)}
+.new{position:absolute;top:-9px;right:-6px;z-index:2;background:var(--newBg);color:#fff;font:700 13px Gaegu,sans-serif;padding:2px 9px;border-radius:999px;transform:rotate(8deg)}
+
+/* 책장 */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:28px 20px;padding:0 12px;position:relative;margin:22px 0 54px}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:var(--shelfH,18px);border-radius:var(--shelfR,4px);background:var(--shelf);box-shadow:var(--shelfShadow)}
+.slot{aspect-ratio:3/4.2;border:2.5px dashed var(--slot);border-radius:var(--cvR);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font:19px/1.2 Gaegu,sans-serif;padding:10px}
+.count{text-align:center;color:var(--soft);font:20px Gaegu,sans-serif;margin:-20px 0 0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:30px 20px;padding:20px 6px}
+.fr{all:unset;cursor:pointer;background:#fbf6ea;padding:10px;border:8px solid var(--frame);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:var(--shadow)}
+.fr img{max-width:100%;max-height:100%;mix-blend-mode:multiply}
+.wall .slot{aspect-ratio:1}
+.empty{text-align:center;padding:30px 10px 0;color:var(--soft);font:21px/1.4 Gaegu,sans-serif}
+.empty .slot{max-width:150px;margin:0 auto 16px}
+
+/* ===== 아래 홈바 ===== */
+.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;padding:0 12px calc(var(--safeB) + 10px);pointer-events:none}
+.dock nav{pointer-events:auto;max-width:520px;margin:0 auto;height:var(--barH);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--barBg);border:var(--barBorder);border-radius:var(--barR);box-shadow:var(--barShadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock a,.dock button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--barInk);font:700 14px Gaegu,sans-serif;-webkit-tap-highlight-color:transparent;position:relative}
+.dock .ic{font-size:22px;line-height:1;width:44px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:999px;transition:background .2s,transform .2s}
+.dock [aria-current=page]{color:var(--barOn)}
+.dock [aria-current=page] .ic{background:var(--barPill);transform:translateY(-2px)}
+.dock a:focus-visible,.dock button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:14px}
+
+/* 손그림 아이콘: 연필로 두 번 그은 듯한 선 */
+.hd{width:30px;height:30px;overflow:visible}
+.hd g{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:url(#pencil)}
+.hd .ghost{opacity:.4;stroke-width:1.1}
+.hd .fill{fill:currentColor;fill-opacity:0;stroke:none;transition:fill-opacity .2s}
+.dock [aria-current=page] .hd .fill{fill-opacity:.22}
+.dock .ic{width:50px;height:36px}
+.face .hd,.who a i .hd{width:70%;height:70%}
+.face .hd g,.who .hd g{stroke:#1d2547;stroke-width:1.8}
+.face .hd .fill,.who .hd .fill{fill:var(--fc);fill-opacity:1}
+/* 읽기 화면 */
+#rd{position:fixed;inset:0;z-index:40;background:#0e1630;display:none;flex-direction:column}
 #rd.on{display:flex}
-#rd .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:2;pointer-events:none}
+#rd .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;z-index:2;pointer-events:none}
 #rd button{pointer-events:auto;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#0e1630b3;backdrop-filter:blur(6px);color:#fff;font:700 18px Gaegu,sans-serif;cursor:pointer}
-#rd button:focus-visible{outline:3px solid var(--star)}
 #rd .bar span{display:none}
 #rd iframe{flex:1;border:0;width:100%;height:100%;background:#16213e}
-#rd{animation:op .35s ease-out}@keyframes op{from{opacity:0;transform:scale(.96)}}
-.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px;margin:18px auto 0;padding:0 16px}
-.who a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;border:3px solid var(--wood2);font:700 24px Gaegu,sans-serif;color:var(--ink);text-decoration:none;background:transparent}
-.who a i{width:14px;height:14px;border-radius:50%;background:var(--ac)}
-.who a[aria-current=page]{background:var(--wood2);color:#fff8e2}
-.who a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
-.tabs{display:flex;justify-content:center;gap:8px;margin:14px auto 0;padding:0 16px;flex-wrap:wrap}
-.tabs a{min-height:44px;display:flex;align-items:center;padding:0 20px;border-radius:999px;font:700 21px Gaegu,sans-serif;color:var(--ink);text-decoration:none;background:#ecdcbf}
-.tabs a[aria-current=page]{background:var(--wood2);color:#fff8e2}
-.tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
-.tabs small{font:14px "Gowun Dodum",sans-serif;margin-left:6px;opacity:.75}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 22px;padding:10px 6px}
-.fr{all:unset;cursor:pointer;background:#fbf6ea;padding:10px;border:8px solid var(--wood2);box-shadow:0 8px 14px #0004;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative}
-.fr:nth-child(odd){transform:rotate(-1.5deg)}.fr:nth-child(even){transform:rotate(1.2deg)}
-.fr img{max-width:100%;max-height:100%;mix-blend-mode:multiply}
-.fr:focus-visible{outline:3px solid var(--star);outline-offset:4px}
-.fr .lb{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font:18px Gaegu,sans-serif;color:var(--ink)}
-.wall .slot{aspect-ratio:1}
 #rd img.big{flex:1;object-fit:contain;width:100%;min-height:0;background:#fbf6ea;padding:64px 16px 16px}
-@media(prefers-reduced-motion:reduce){#rd{animation:none}.bk{transition:none}.bk:hover{transform:none}}
-/* 우측 상단 ⚙️ 설정 버튼: 아이폰 노치 여백을 비켜 놓습니다. 소리는 모두 이 설정 창 안에서 정합니다. */
-.hud{position:fixed;z-index:11;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);display:flex;align-items:center;gap:8px}
-.hud button{width:40px;height:40px;min-height:40px;min-width:40px;padding:0;border:2px solid var(--wood2);border-radius:50%;background:#fff8e8;color:var(--ink);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px #0002;-webkit-tap-highlight-color:transparent;transition:transform .15s}
-.hud button:active{transform:scale(.92)}
-.hud button.off{opacity:.55;filter:grayscale(1)}
-.hud button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
-/* ⚙️ 설정 창(크림색 테마) */
-#set{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#3b2a1d40;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+
+/* 설정 창 (기존 그대로, 테마 색만 따라감) */
+#set{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:#0006;backdrop-filter:blur(2px)}
 #set.on{display:flex}
-#set .card{width:100%;max-width:340px;max-height:100%;overflow:auto;background:#fdf8ec;color:var(--ink);border:2px solid var(--wood2);border-radius:20px;box-shadow:0 18px 40px #0005;padding:16px 18px 20px;font-family:"Gowun Dodum",system-ui,sans-serif;animation:setin .22s ease-out}
-@keyframes setin{from{opacity:0;transform:translateY(10px) scale(.97)}}
-#set h2{margin:0 0 10px;font:700 25px Gaegu,sans-serif;color:var(--wood2);display:flex;align-items:center;justify-content:space-between;gap:10px}
-#set h2 button{border:0;background:transparent;color:var(--soft);font:700 22px Gaegu,sans-serif;min-height:40px;min-width:40px;padding:0;cursor:pointer;border-radius:50%;line-height:1}
-#set h2 button:focus-visible{outline:3px solid var(--star)}
-#set .lbl{margin:0 0 8px;font:700 20px Gaegu,sans-serif;color:var(--ink)}
-#set .lbl small{display:block;margin-top:2px;font:14px "Gowun Dodum",sans-serif;color:var(--soft)}
+#set .card{width:100%;max-width:340px;max-height:100%;overflow:auto;background:var(--sheet);color:var(--sheetInk);border:var(--cardBorder);border-radius:20px;box-shadow:0 18px 40px #0005;padding:16px 18px 20px}
+#set h2{margin:0 0 10px;font:700 25px Gaegu,sans-serif;display:flex;align-items:center;justify-content:space-between}
+#set h2 button{border:0;background:transparent;color:inherit;font:700 22px Gaegu,sans-serif;min-height:40px;min-width:40px;cursor:pointer}
+#set .lbl{margin:0 0 8px;font:700 20px Gaegu,sans-serif}
+#set .lbl small{display:block;margin-top:2px;font:14px "Gowun Dodum",sans-serif;opacity:.7}
 .vol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.vol button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid #d3b992;border-radius:14px;background:#fffdf7;color:var(--ink);font:700 18px Gaegu,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,transform .12s}
-.vol button i{font-style:normal;font-size:15px;line-height:1}
-.vol button[aria-pressed=true]{background:var(--wood2);border-color:var(--wood2);color:#fff8e2}
-.vol button:active{transform:scale(.96)}
-.vol button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
-#set hr{border:0;border-top:1px dashed #d8c3a2;margin:18px 0 12px}
-#set .sub{margin:0 0 10px;font:14px/1.5 "Gowun Dodum",sans-serif;color:var(--soft)}
-#bmreset{min-height:42px;padding:0 16px;border:1.5px solid #cbb28c;border-radius:999px;background:#fffdf7;color:#7a6547;font:700 16px Gaegu,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#bmreset:active{transform:scale(.97)}
-#bmreset:disabled{opacity:.6}
-#bmreset:focus-visible{outline:3px solid var(--star);outline-offset:2px}
-/* 앱 버전 표기: 홈 맨 아래 작고 은은하게 */
-.ver{max-width:900px;margin:-36px auto 0;padding:0 16px 28px;text-align:center;font:12px "Gowun Dodum",system-ui,sans-serif;color:var(--soft);opacity:.6;letter-spacing:.02em}
-@media(prefers-reduced-motion:reduce){#set .card{animation:none}.hud button,.vol button{transition:none}}
+.vol button{min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--slot);border-radius:14px;background:transparent;color:inherit;font:700 18px Gaegu,sans-serif;cursor:pointer}
+.vol button i{font-style:normal;font-size:15px}
+.vol button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+#set hr{border:0;border-top:1px dashed var(--slot);margin:18px 0 12px}
+#set .sub{margin:0 0 10px;font-size:14px;opacity:.75}
+#bmreset{min-height:42px;padding:0 16px;border:1.5px solid var(--slot);border-radius:999px;background:transparent;color:inherit;font:700 16px Gaegu,sans-serif;cursor:pointer}
+.ver{text-align:center;font-size:12px;color:var(--soft);opacity:.6;margin:30px 0 0}
+
+/* ===== 시안 A · 밤하늘 그림책 ===== */
+[data-theme=night]{--bg:#141f3d;--bgimg:radial-gradient(circle at 20% 10%,#2a3d78 0,#0000 45%),radial-gradient(#ffffff30 1px,#0000 1.6px),radial-gradient(#ffd76a40 1.2px,#0000 2px);--bgsize:auto,23px 23px,61px 61px;
+ --ink:#fff6df;--soft:#aeb8d6;--accent:#ffc93c;--onAccent:#1b2547;--chip:#ffffff14;--card:linear-gradient(160deg,#25366b,#1b2850);--cardInk:#fff6df;--cardBorder:1px solid #ffffff1f;--r:20px;--shadow:0 10px 24px #0006;
+ --cvR:4px 10px 10px 4px;--cvShadow:0 8px 18px #0007;--cvBorder:0;--newBg:#ff6b5a;
+ --shelf:linear-gradient(#ffd77a,#c8902d);--shelfH:6px;--shelfR:6px;--shelfShadow:0 0 18px 3px #ffc93c66,0 14px 22px -6px #000a;--slot:#ffffff33;--frame:#c8902d;
+ --barBg:#0f1833cc;--barBorder:1px solid #ffffff1f;--barR:24px;--barShadow:0 10px 30px #000a;--barInk:#8e9abd;--barOn:#ffc93c;--barPill:#ffc93c26;
+ --sheet:#1d2a52;--sheetInk:#fff6df}
+@media(prefers-reduced-motion:reduce){.bk,.dock .ic,.who a i{transition:none}}
 </style></head><body>
-<audio id="bgm" src="bgm.mp3" preload="auto"></audio>
-<div class="hud" id="hud"><button type="button" id="gear" aria-label="설정" title="설정" aria-haspopup="dialog" aria-expanded="false">⚙️</button></div>
-<header><p class="kick">아일라와 스텔라의 작은 서재</p><h1 id="ttl">작은 <span>서재</span></h1><p>직접 그린 동화, 만화, 그림을 모아요. 표지를 누르면 열려요.</p></header>
-<nav class="who" id="who" aria-label="작가"></nav>
-<nav class="tabs" id="tabs" aria-label="종류"></nav>
-<main id="shelves"></main>
-<p class="ver">앱 버전 v2.2.1</p>
+
+<audio id="bgm" preload="auto"></audio>
+<div class="wrap">
+<header><div><p class="kick">아일라와 스텔라의 작은 서재</p><h1 id="ttl"></h1><p class="hello" id="hello"></p></div><nav class="who" id="who" aria-label="작가"></nav></header>
+<main id="view"></main>
+<p class="ver">앱 버전 v3.0</p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter></svg>
+<div class="dock"><nav id="dock" aria-label="아래 메뉴">
+<a href="#home" data-k="home"><span class="ic" data-i="home"></span>홈</a>
+<a href="#stella-tales" data-k="tale"><span class="ic" data-i="book"></span>동화</a>
+<a href="#stella-comics" data-k="comic"><span class="ic" data-i="comic"></span>만화</a>
+<a href="#stella-drawings" data-k="art"><span class="ic" data-i="art"></span>그림</a>
+<button type="button" id="gear" aria-label="설정" aria-haspopup="dialog" aria-expanded="false"><span class="ic" data-i="gear"></span>설정</button>
+</nav></div>
 <div id="rd" role="dialog" aria-modal="true" aria-label="그림책 읽기"><div class="bar"><button id="back">‹ 책장</button><span id="rt"></span></div><iframe id="fr" title="그림책"></iframe><img class="big" id="pic" alt="" hidden></div>
 <div id="set" role="dialog" aria-modal="true" aria-labelledby="settitle"><div class="card">
 <h2 id="settitle" aria-label="설정"><span>⚙️ 설정</span><button type="button" id="setx" aria-label="설정 닫기">✕</button></h2>
@@ -128,62 +174,77 @@ main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
 <button type="button" id="bmreset">책갈피 모두 지우기</button>
 </div></div>
 <script>{
-// BUILD stamp: change on every publish so phones fetch fresh book files instead of cached ones.
-// sw.js의 VERSION도 같은 값으로 맞춥니다.
-const BUILD='20261218104543';
-// 작가(아이): id, 필명(책에 보이는 이름), 점 색. 실명은 쓰지 않습니다.
-const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9'},{a:'stella',n:'스텔라',ac:'#ffc93c'}];
-// 새 작품은 여기에 한 줄 추가합니다. a=작가 id, k=tale(동화)|comic(만화)|art(그림)
-// 동화·만화: id, a, k, 제목, 부제, 표지 그림, 책 파일, 표지 색, 만든 날 / 그림: id, a, k, 제목, 그림 파일, 만든 날
+// 시안 미리보기: 책·표지 경로는 저장소 루트 기준입니다(drafts/ 안에서 열면 ../ 를 붙임).
+const ROOT='';window.ROOT=ROOT;
+// BUILD stamp: 올릴 때마다 바꿉니다. sw.js의 VERSION도 같은 값으로 맞춥니다.
+const BUILD='20261218070614';
+const authors=[{a:'ayla',n:'아일라',ac:'#c3cdfa',f:'moon',fc:'#fff4c9'},{a:'stella',n:'스텔라',ac:'#ffc93c',f:'star',fc:'#fff1a8'}];
+// 손그림 아이콘(24칸 기준). fill=속을 칠할 모양, line=선, dot=점
+const ICONS={
+ home:{fill:'M5.6 10.2 12 4.6 18.2 10 18.3 19.8 5.8 20Z',line:'M3.4 11.6 12 4 20.6 11.3M5.6 10.2 5.8 20 18.3 19.8 18.1 10M10 19.9 10.2 14.5 13.8 14.4 14 19.8'},
+ book:{fill:'M12 6.5C9.5 5 6.5 4.8 3.5 5.5L3.8 18.5C6.8 17.8 9.6 18 12 19.5 14.4 18 17.2 17.8 20.2 18.4L20.5 5.4C17.5 4.8 14.5 5 12 6.5Z',line:'M12 6.5C9.5 5 6.5 4.8 3.5 5.5L3.8 18.5C6.8 17.8 9.6 18 12 19.5 14.4 18 17.2 17.8 20.2 18.4L20.5 5.4C17.5 4.8 14.5 5 12 6.5ZM12 6.6 12.1 19.3M6.1 9.1 9.4 9.7M6.2 12.2 9.4 12.7M14.6 9.7 17.9 9.1M14.6 12.7 17.8 12.2'},
+ comic:{fill:'M4 6.6C4 4.8 5.5 4 7.5 4L17 4.2C19 4.3 20.2 5.2 20 7L19.8 13.5C19.7 15 18.5 15.8 16.8 15.8L10 15.9 6 19.8 6.8 15.8C5 15.6 4 14.8 4 13.2Z',line:'M4 6.6C4 4.8 5.5 4 7.5 4L17 4.2C19 4.3 20.2 5.2 20 7L19.8 13.5C19.7 15 18.5 15.8 16.8 15.8L10 15.9 6 19.8 6.8 15.8C5 15.6 4 14.8 4 13.2Z',dot:[[8.6,10],[12,10.1],[15.4,9.9]]},
+ art:{fill:'M12 3.8C7 3.8 3.6 7.3 3.8 12 4 16.6 7.8 20.3 12.2 20.2 13.8 20.1 14.3 19 13.6 17.6 12.9 16.2 13.8 14.9 15.4 15L17.4 15.1C19.2 15.1 20.3 14 20.2 12 20 7.2 16.6 3.8 12 3.8Z',line:'M12 3.8C7 3.8 3.6 7.3 3.8 12 4 16.6 7.8 20.3 12.2 20.2 13.8 20.1 14.3 19 13.6 17.6 12.9 16.2 13.8 14.9 15.4 15L17.4 15.1C19.2 15.1 20.3 14 20.2 12 20 7.2 16.6 3.8 12 3.8Z',dot:[[8,10.4],[11,7.2],[15.3,8],[8.4,14.6]]},
+ gear:{fill:'M12 6.4C15.1 6.3 17.6 8.8 17.6 12 17.5 15.1 15 17.6 12 17.6 8.9 17.6 6.4 15.1 6.4 12 6.5 8.9 8.9 6.4 12 6.4Z',line:'M12 6.4C15.1 6.3 17.6 8.8 17.6 12 17.5 15.1 15 17.6 12 17.6 8.9 17.6 6.4 15.1 6.4 12 6.5 8.9 8.9 6.4 12 6.4ZM12 9.8C13.3 9.8 14.2 10.8 14.2 12 14.1 13.2 13.2 14.2 12 14.1 10.8 14.1 9.8 13.2 9.9 12 9.9 10.7 10.8 9.8 12 9.8ZM12 2.9 12.1 5.2M12 18.8 11.9 21.1M2.9 12.1 5.2 12M18.8 11.9 21.1 12M5.6 5.5 7.2 7.2M16.8 16.8 18.4 18.5M5.5 18.4 7.2 16.8M16.8 7.2 18.5 5.6'},
+ moon:{fill:'M15.8 3.6C10.6 3.9 6.8 7.8 7 12.6 7.2 17.2 11 20.6 16 20.3 12.6 18.6 10.9 15.4 11.1 11.9 11.3 8.3 13.1 5.4 15.8 3.6Z',line:'M15.8 3.6C10.6 3.9 6.8 7.8 7 12.6 7.2 17.2 11 20.6 16 20.3 12.6 18.6 10.9 15.4 11.1 11.9 11.3 8.3 13.1 5.4 15.8 3.6ZM18.4 8.2 18.5 10.4M17.3 9.3 19.6 9.3'},
+ star:{fill:'M12 3.5 14.4 9 20.3 9.4 15.8 13.2 17.3 19.3 12 16 6.8 19.4 8.2 13.3 3.7 9.5 9.6 9Z',line:'M12 3.5 14.4 9 20.3 9.4 15.8 13.2 17.3 19.3 12 16 6.8 19.4 8.2 13.3 3.7 9.5 9.6 9Z'}};
+// 같은 선을 살짝 비껴 한 번 더 그어서 연필로 두 번 그은 느낌을 냅니다.
+const ic=n=>{const d=ICONS[n];if(!d)return'';const dots=(d.dot||[]).map(([x,y])=>`M${x} ${y}l.15 .1`).join('');
+ return `<svg class="hd" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="${d.fill}"/><g><path d="${d.line}"/>${dots?`<path d="${dots}" style="stroke-width:2.6"/>`:''}</g><g class="ghost" transform="translate(.45 -.35) rotate(.8 12 12)"><path d="${d.line}"/></g></svg>`};
+document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=ic(e.dataset.i)});
 const items=[
 {id:'byeori',a:'stella',k:'tale',t:'사춘기 별이',s:'오늘도 힘들어',img:'covers/byeori.png',file:'books/byeori.html',c:'#1e2c55',d:'2026.12'},
 {id:'upa1',a:'ayla',k:'tale',t:'우파의 하루',s:'1편',img:'covers/upa1.png',file:'books/upa1.html',c:'#1f5563',d:'2026.12'},
 {id:'nalssi',a:'stella',k:'tale',t:'날씨',s:'하늘이 바쁜 날',img:'covers/nalssi.png',file:'books/nalssi.html',c:'#2a6a9e',d:'2026.12'}
 ];
 const tabs=[{k:'tale',h:'tales',n:'동화'},{k:'comic',h:'comics',n:'만화'},{k:'art',h:'drawings',n:'그림'}];
+const word={tale:'동화',comic:'만화',art:'그림'};
 const per=matchMedia('(min-width:700px)').matches?4:2;
 const esc=v=>String(v).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
-const pen=a=>(authors.find(x=>x.a===a)||{n:''}).n;
+const who=a=>authors.find(x=>x.a===a)||authors[0];
 const newest={};items.forEach(x=>newest[x.a]=x.id);
 const badge=b=>newest[b.a]===b.id?'<span class="new">새 작품</span>':'';
-const card=b=>`<button class="bk" data-id="${esc(b.id)}" aria-label="${esc(b.t)} 열기">${badge(b)}<div class="cv" style="--c:${esc(b.c||'#1e2c55')}"><b>${esc(b.t)}</b><small>${esc(b.s||'')}</small><div class="pic"><img src="${esc(b.img)}?v=${BUILD}" alt=""></div><i>글·그림 ${esc(pen(b.a))} · ${esc(b.d)}</i></div></button>`;
-const frame=b=>`<button class="fr" data-id="${esc(b.id)}" aria-label="${esc(b.t)} 크게 보기">${badge(b)}<img src="${esc(b.img)}?v=${BUILD}" alt=""><span class="lb">${esc(b.t)}</span></button>`;
-const word={tale:'동화',comic:'만화',art:'그림'};
-const whoEl=document.getElementById('who'),tabEl=document.getElementById('tabs'),sh=document.getElementById('shelves'),ttl=document.getElementById('ttl');
-let au='stella',cur='tale';
+const card=(b,tag)=>`<button class="bk" data-id="${esc(b.id)}" aria-label="${esc(b.t)} 열기">${badge(b)}<div class="cv" style="--c:${esc(b.c)}"><b>${esc(b.t)}</b><small>${esc(b.s||'')}</small><div class="pic"><img src="${ROOT+esc(b.img)}?v=${BUILD}" alt=""></div><i>글·그림 ${esc(who(b.a).n)} · ${esc(b.d)}</i></div></button>`;
+const frame=b=>`<button class="fr" data-id="${esc(b.id)}" aria-label="${esc(b.t)} 크게 보기">${badge(b)}<img src="${ROOT+esc(b.img)}?v=${BUILD}" alt=""></button>`;
+const $=id=>document.getElementById(id);
+const view=$('view'),ttl=$('ttl'),hello=$('hello'),whoEl=$('who'),dock=$('dock');
+let au='stella',cur='home';
 const hashOf=(a,k)=>a+'-'+tabs.find(t=>t.k===k).h;
+const greet=()=>{const h=new Date().getHours();return h<11?'좋은 아침이에요! 오늘은 누구 책을 볼까요?':h<18?'오늘은 누구 책을 볼까요?':'잠들기 전에 한 권 읽어 볼까요?'};
 const render=()=>{
- ttl.innerHTML=`${esc(pen(au))} <span>책장</span>`;
- whoEl.innerHTML=authors.map(x=>`<a href="#${x.a}-tales" style="--ac:${x.ac}" ${x.a===au?'aria-current="page"':''}><i></i>${esc(x.n)} 책장</a>`).join('');
- const mine=items.filter(x=>x.a===au);
- tabEl.innerHTML=tabs.map(t=>`<a href="#${hashOf(au,t.k)}" ${t.k===cur?'aria-current="page"':''}>${t.n}<small>${mine.filter(x=>x.k===t.k).length}</small></a>`).join('');
- const list=mine.filter(x=>x.k===cur),nx=(list.length?'다음 ':'첫 ')+word[cur]+'<br>자리';
- if(cur==='art'){const c=list.map(frame);c.push(`<div class="slot">${nx}</div>`);sh.innerHTML=`<div class="wall">${c.join('')}</div>`;return}
- const c=list.map(card);const total=Math.max(per*2,Math.ceil((c.length+1)/per)*per);
- while(c.length<total)c.push(`<div class="slot">${c.length===list.length?nx:''}</div>`);
+ dock.querySelectorAll('a').forEach(a=>{const k=a.dataset.k;if(k!=='home')a.href='#'+hashOf(au,k);a.toggleAttribute('aria-current',k===cur);if(k===cur)a.setAttribute('aria-current','page')});
+ if(cur==='home'){
+  ttl.innerHTML='작은 <span>서재</span>';hello.textContent=greet();whoEl.innerHTML='';
+  const kids=authors.map(x=>{const n=items.filter(i=>i.a===x.a).length;return `<a class="kid" href="#${x.a}-tales" style="--ac:${x.ac}"><span class="face" style="--fc:${x.fc}">${ic(x.f)}</span><b>${esc(x.n)}</b><small>${esc(x.n)}의 책장 가기</small><em>${n}권</em></a>`}).join('');
+  const recent=items.slice().reverse().map(b=>`<div>${card(b)}<p class="who-tag">${esc(who(b.a).n)}</p></div>`).join('');
+  view.innerHTML=`<div class="kids">${kids}</div><div class="sec"><h2>새로 들어온 작품</h2><span>옆으로 밀어 보세요</span></div><div class="row">${recent}</div><p class="tip">✏️ 새 그림을 그리면 엄마 아빠에게 보여 주세요. 여기 책장에 꽂아 줄게요!</p>`;
+  return}
+ const A=who(au);ttl.innerHTML=`${esc(A.n)} <span>${word[cur]}</span>`;hello.textContent=`${A.n}가 직접 그린 ${word[cur]}이에요. 누르면 열려요.`;
+ whoEl.innerHTML=authors.map(x=>`<a href="#${hashOf(x.a,cur)}" style="--ac:${x.ac};--fc:${x.fc}" ${x.a===au?'aria-current="page"':''}><i>${ic(x.f)}</i>${esc(x.n)}</a>`).join('');
+ const list=items.filter(x=>x.a===au&&x.k===cur);
+ if(!list.length){view.innerHTML=`<div class="empty"><div class="slot">첫 ${word[cur]}<br>자리</div>아직 비어 있어요.<br>첫 ${word[cur]}을 기다리고 있어요!</div>`;return}
+ if(cur==='art'){view.innerHTML=`<div class="wall">${list.map(frame).join('')}<div class="slot">다음 그림<br>자리</div></div>`;return}
+ const c=list.map(b=>card(b));const total=Math.max(per,Math.ceil((c.length+1)/per)*per);
+ while(c.length<total)c.push(`<div class="slot">${c.length===list.length?'다음 '+word[cur]+'<br>자리':''}</div>`);
  let h='';for(let i=0;i<c.length;i+=per)h+=`<div class="shelf">${c.slice(i,i+per).join('')}</div>`;
- sh.innerHTML=h+`<p class="count">${list.length?'지금까지 '+list.length+'권':'아직 비어 있어요'}</p>`};
-const rd=document.getElementById('rd'),fr=document.getElementById('fr'),pic=document.getElementById('pic'),rt=document.getElementById('rt'),back=document.getElementById('back');
-let last=null;
-const open=b=>{rt.textContent=b.s?b.t+' · '+b.s:b.t;
- if(b.file){pic.hidden=true;fr.hidden=false;if(fr.dataset.f!==b.file){fr.src=b.file+'?v='+BUILD;fr.dataset.f=b.file}}
- else{fr.hidden=true;pic.hidden=false;pic.src=b.img+'?v='+BUILD;pic.alt=b.t}
+ view.innerHTML=h+`<p class="count">지금까지 ${list.length}권</p>`};
+const rd=$('rd'),fr=$('fr'),pic=$('pic'),back=$('back');let prev='#home';
+const open=b=>{if(b.file){pic.hidden=true;fr.hidden=false;if(fr.dataset.f!==b.file){fr.src=ROOT+b.file+'?v='+BUILD;fr.dataset.f=b.file}}else{fr.hidden=true;pic.hidden=false;pic.src=ROOT+b.img+'?v='+BUILD}
  rd.classList.add('on');document.body.style.overflow='hidden';back.focus()};
 const close=()=>{rd.classList.remove('on');document.body.style.overflow=''};
 const route=()=>{const h=location.hash.slice(1);const b=items.find(x=>x.id===h);
- if(b){au=b.a;cur=b.k;render();open(b);return}
- close();const m=h.match(/^([a-z0-9]+)-([a-z]+)$/),A=m&&authors.find(x=>x.a===m[1]),T=m&&tabs.find(x=>x.h===m[2]);
- au=A?A.a:(authors.find(x=>x.a===h)||{a:au}).a;cur=T?T.k:(A?cur:'tale');render();
- if(last){const el=sh.querySelector(`[data-id="${CSS.escape(last)}"]`);if(el)el.focus();last=null}};
-sh.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;last=b.dataset.id;location.hash=b.dataset.id});
-const toShelf=()=>{location.hash=hashOf(au,cur)};
-back.addEventListener('click',toShelf);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rd.classList.contains('on'))toShelf()});
+ if(b){au=b.a;open(b);return}
+ close();prev='#'+(h||'home');
+ const m=h.match(/^([a-z0-9]+)-([a-z]+)$/),A=m&&authors.find(x=>x.a===m[1]),T=m&&tabs.find(x=>x.h===m[2]);
+ if(A&&T){au=A.a;cur=T.k}else cur='home';render();scrollTo(0,0)};
+view.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;location.hash=b.dataset.id});
+back.addEventListener('click',()=>{location.hash=prev});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rd.classList.contains('on'))location.hash=prev});
 addEventListener('hashchange',route);route();
-
 // If a newer version was published while this page stayed open (or came from cache), reload once.
 const fresh=()=>{fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD){try{if(sessionStorage.getItem('reloadedFor')===m[1])return;sessionStorage.setItem('reloadedFor',m[1])}catch(e){}location.reload()}}).catch(()=>{})};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fresh()});addEventListener('pageshow',e=>{if(e.persisted)fresh()});fresh();
+
 }
 </script>
 <script>{
@@ -196,7 +257,7 @@ const readOn=()=>{try{return localStorage.getItem(BGM_KEY)!=='0'}catch(e){return
 const startVol=()=>{const v=readNum(VOL_KEY,DEF);return VOLS.indexOf(v)<0?DEF:v};
 let vol=readOn()?startVol():0;   // 서재를 꺼 두었으면 음량도 0에서 시작
 // 재생 목록: 열 때 시작 곡을 무작위로 고르고, 한 곡이 끝나면 방금 곡을 뺀 나머지 두 곡 중 하나를 무작위로 골라 이어 재생합니다.
-const BGM_LIST=['bgm.mp3','bgm2.mp3','bgm3.mp3'];let bgmIdx=Math.floor(Math.random()*BGM_LIST.length);
+const BGM_LIST=['bgm.mp3','bgm2.mp3','bgm3.mp3'].map(f=>(window.ROOT||'')+f);let bgmIdx=Math.floor(Math.random()*BGM_LIST.length);
 const bgm=document.getElementById('bgm');bgm.src=BGM_LIST[bgmIdx];bgm.loop=false;bgm.volume=vol;
 const bgmPlay=()=>{if(!(vol>0))return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
 let bgmWoke=false;

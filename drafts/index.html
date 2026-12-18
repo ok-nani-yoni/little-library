@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>작은 서재 새 디자인 시안</title>
-<meta name="claude:search" content="그림책 서재 앱의 새 디자인 시안 세 가지(밤하늘, 파스텔, 스케치북)를 위쪽 버튼으로 바꿔 보는 미리보기. 아래쪽 홈바에서 홈, 동화, 만화, 그림, 설정으로 이동하고, 홈에는 두 작가 카드와 새로 들어온 책이 옆으로 놓여 있습니다. 표지를 누르면 책이 열립니다.">
+<meta name="claude:search" content="그림책 서재 앱의 밤하늘 테마 새 디자인 미리보기. 아래쪽 홈바에서 홈, 동화, 만화, 그림, 설정으로 이동하고, 홈에는 두 작가 카드와 새로 들어온 책이 옆으로 놓여 있습니다. 표지를 누르면 책이 열립니다.">
 <meta name="theme-color" content="#14203f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -14,14 +14,10 @@ body{min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowu
 button{font-family:inherit}
 .wrap{max-width:900px;margin:0 auto;padding:0 18px}
 
-/* 시안 고르기(비교용, 실제 앱에는 없음) */
-.pick{position:sticky;top:0;z-index:30;display:flex;justify-content:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:#0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.pick button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#ffffff26;color:#fff;font:700 16px Gaegu,sans-serif;cursor:pointer}
-.pick button[aria-pressed=true]{background:#fff;color:#222}
-body.shot .pick{display:none}
+
 
 /* 머리 */
-header{padding:22px 0 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+header{padding:calc(env(safe-area-inset-top,0px) + 22px) 0 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .kick{margin:0;font:700 17px Gaegu,sans-serif;color:var(--soft)}
 h1{margin:0;font:700 38px/1.05 Gaegu,sans-serif;color:var(--ink)}
 h1 span{color:var(--accent)}
@@ -86,6 +82,16 @@ body{word-break:keep-all}
 .dock [aria-current=page] .ic{background:var(--barPill);transform:translateY(-2px)}
 .dock a:focus-visible,.dock button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:14px}
 
+/* 손그림 아이콘: 연필로 두 번 그은 듯한 선 */
+.hd{width:30px;height:30px;overflow:visible}
+.hd g{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:url(#pencil)}
+.hd .ghost{opacity:.4;stroke-width:1.1}
+.hd .fill{fill:currentColor;fill-opacity:0;stroke:none;transition:fill-opacity .2s}
+.dock [aria-current=page] .hd .fill{fill-opacity:.22}
+.dock .ic{width:50px;height:36px}
+.face .hd,.who a i .hd{width:70%;height:70%}
+.face .hd g,.who .hd g{stroke:#1d2547;stroke-width:1.8}
+.face .hd .fill,.who .hd .fill{fill:var(--fc);fill-opacity:1}
 /* 읽기 화면 */
 #rd{position:fixed;inset:0;z-index:40;background:#0e1630;display:none;flex-direction:column}
 #rd.on{display:flex}
@@ -119,48 +125,22 @@ body{word-break:keep-all}
  --shelf:linear-gradient(#ffd77a,#c8902d);--shelfH:6px;--shelfR:6px;--shelfShadow:0 0 18px 3px #ffc93c66,0 14px 22px -6px #000a;--slot:#ffffff33;--frame:#c8902d;
  --barBg:#0f1833cc;--barBorder:1px solid #ffffff1f;--barR:24px;--barShadow:0 10px 30px #000a;--barInk:#8e9abd;--barOn:#ffc93c;--barPill:#ffc93c26;
  --sheet:#1d2a52;--sheetInk:#fff6df}
-/* ===== 시안 B · 파스텔 크레파스 ===== */
-[data-theme=pastel]{--bg:#fff5ef;--bgimg:radial-gradient(circle at 90% 0%,#ffd9e2 0,#0000 38%),radial-gradient(circle at 0% 60%,#d6f2e7 0,#0000 40%),radial-gradient(circle at 100% 100%,#fff0b8 0,#0000 35%);--bgsize:auto;
- --ink:#4a3a55;--soft:#9a879f;--accent:#ff7f9f;--onAccent:#fff;--chip:#ffffffb3;--card:#fff;--cardInk:#4a3a55;--cardBorder:0;--r:26px;--shadow:0 10px 24px #e8a8b733;
- --cvR:14px;--cvShadow:0 10px 18px #6a4a6a33;--cvBorder:0;--newBg:#ff7f9f;
- --shelf:linear-gradient(#ffc6d3,#f7a4ba);--shelfH:16px;--shelfR:999px;--shelfShadow:0 10px 16px -6px #e78aa566;--slot:#e8c4cf;--frame:#ffc6d3;
- --barBg:#ffffffe6;--barBorder:0;--barR:999px;--barShadow:0 12px 30px #d68ea433,0 2px 6px #0000000d;--barInk:#b9a6bd;--barOn:#ff6b91;--barPill:#ffe1e9;
- --sheet:#fffaf7;--sheetInk:#4a3a55}
-[data-theme=pastel] .kid:nth-child(2){background:#eefaf5}
-[data-theme=pastel] .kid:nth-child(1){background:#fff7e0}
-/* ===== 시안 C · 연필 스케치북 ===== */
-[data-theme=sketch]{--bg:#fdfbf5;--bgimg:linear-gradient(#0000 31px,#9fb8d633 32px),linear-gradient(90deg,#0000 31px,#9fb8d61f 32px);--bgsize:32px 32px;
- --ink:#33302b;--soft:#7d776c;--accent:#f0a81c;--onAccent:#33302b;--chip:#fff;--card:#fff;--cardInk:#33302b;--cardBorder:2.5px solid #33302b;--r:255px 18px 225px 18px/18px 225px 18px 255px;--shadow:4px 5px 0 #33302b22;
- --cvR:6px 14px 12px 5px/10px 6px 14px 8px;--cvShadow:5px 6px 0 #33302b2b;--cvBorder:2.5px solid #33302b;--newBg:#e45a3c;
- --shelf:repeating-linear-gradient(-55deg,#33302b 0 2px,#0000 2px 7px);--shelfH:12px;--shelfR:2px;--shelfShadow:inset 0 2px 0 #33302b,inset 0 -2px 0 #33302b;--slot:#a7a094;--frame:#33302b;
- --barBg:#fffdf7f2;--barBorder:2.5px solid #33302b;--barR:22px 14px 24px 12px/14px 22px 12px 24px;--barShadow:4px 5px 0 #33302b2b;--barInk:#8f887b;--barOn:#33302b;--barPill:#ffd86b;
- --sheet:#fffdf7;--sheetInk:#33302b}
-[data-theme=sketch] body,[data-theme=sketch] .hello{font-family:Gaegu,sans-serif;font-size:18px}
-[data-theme=sketch] h1 span{background:linear-gradient(transparent 58%,#ffd86b 58% 90%,transparent 90%);color:var(--ink)}
-[data-theme=sketch] .kid .face{border:2.5px solid #33302b}
-[data-theme=sketch] .kid:nth-child(1){transform:rotate(-1.2deg)}
-[data-theme=sketch] .kid:nth-child(2){transform:rotate(1deg)}
-[data-theme=sketch] .kid::before{content:"";position:absolute;top:-6px;left:50%;width:56px;height:18px;margin-left:-28px;background:#f6dd8fcc;transform:rotate(-4deg)}
-[data-theme=sketch] .who a i{border:2.5px solid #33302b}
-[data-theme=sketch] .who a[aria-current=page] i{background:#ffd86b;box-shadow:3px 3px 0 #33302b33}
-[data-theme=sketch] .tip{border:2px dashed #a7a094;background:#fff}
 @media(prefers-reduced-motion:reduce){.bk,.dock .ic,.who a i{transition:none}}
 </style></head><body>
-<div class="pick" id="pick" aria-label="시안 고르기">
-<button type="button" data-t="night">A 밤하늘</button><button type="button" data-t="pastel">B 파스텔</button><button type="button" data-t="sketch">C 스케치북</button>
-</div>
+
 <audio id="bgm" preload="auto"></audio>
 <div class="wrap">
 <header><div><p class="kick">아일라와 스텔라의 작은 서재</p><h1 id="ttl"></h1><p class="hello" id="hello"></p></div><nav class="who" id="who" aria-label="작가"></nav></header>
 <main id="view"></main>
 <p class="ver">새 디자인 시안 · 앱 버전 v3.0 미리보기</p>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/></filter></svg>
 <div class="dock"><nav id="dock" aria-label="아래 메뉴">
-<a href="#home" data-k="home"><span class="ic">🏠</span>홈</a>
-<a href="#stella-tales" data-k="tale"><span class="ic">📖</span>동화</a>
-<a href="#stella-comics" data-k="comic"><span class="ic">💬</span>만화</a>
-<a href="#stella-drawings" data-k="art"><span class="ic">🎨</span>그림</a>
-<button type="button" id="gear" aria-label="설정" aria-haspopup="dialog" aria-expanded="false"><span class="ic">⚙️</span>설정</button>
+<a href="#home" data-k="home"><span class="ic" data-i="home"></span>홈</a>
+<a href="#stella-tales" data-k="tale"><span class="ic" data-i="book"></span>동화</a>
+<a href="#stella-comics" data-k="comic"><span class="ic" data-i="comic"></span>만화</a>
+<a href="#stella-drawings" data-k="art"><span class="ic" data-i="art"></span>그림</a>
+<button type="button" id="gear" aria-label="설정" aria-haspopup="dialog" aria-expanded="false"><span class="ic" data-i="gear"></span>설정</button>
 </nav></div>
 <div id="rd" role="dialog" aria-modal="true" aria-label="그림책 읽기"><div class="bar"><button id="back">‹ 책장</button><span id="rt"></span></div><iframe id="fr" title="그림책"></iframe><img class="big" id="pic" alt="" hidden></div>
 <div id="set" role="dialog" aria-modal="true" aria-labelledby="settitle"><div class="card">
@@ -188,7 +168,20 @@ body{word-break:keep-all}
 // 시안 미리보기: 책·표지 경로는 저장소 루트 기준입니다(drafts/ 안에서 열면 ../ 를 붙임).
 const ROOT=location.pathname.indexOf('/drafts/')>=0?'../':'';window.ROOT=ROOT;
 const BUILD='draft3';
-const authors=[{a:'ayla',n:'아일라',ac:'#7fc8a9',f:'🌱'},{a:'stella',n:'스텔라',ac:'#ffc93c',f:'⭐'}];
+const authors=[{a:'ayla',n:'아일라',ac:'#c3cdfa',f:'moon',fc:'#fff4c9'},{a:'stella',n:'스텔라',ac:'#ffc93c',f:'star',fc:'#fff1a8'}];
+// 손그림 아이콘(24칸 기준). fill=속을 칠할 모양, line=선, dot=점
+const ICONS={
+ home:{fill:'M5.6 10.2 12 4.6 18.2 10 18.3 19.8 5.8 20Z',line:'M3.4 11.6 12 4 20.6 11.3M5.6 10.2 5.8 20 18.3 19.8 18.1 10M10 19.9 10.2 14.5 13.8 14.4 14 19.8'},
+ book:{fill:'M12 6.5C9.5 5 6.5 4.8 3.5 5.5L3.8 18.5C6.8 17.8 9.6 18 12 19.5 14.4 18 17.2 17.8 20.2 18.4L20.5 5.4C17.5 4.8 14.5 5 12 6.5Z',line:'M12 6.5C9.5 5 6.5 4.8 3.5 5.5L3.8 18.5C6.8 17.8 9.6 18 12 19.5 14.4 18 17.2 17.8 20.2 18.4L20.5 5.4C17.5 4.8 14.5 5 12 6.5ZM12 6.6 12.1 19.3M6.1 9.1 9.4 9.7M6.2 12.2 9.4 12.7M14.6 9.7 17.9 9.1M14.6 12.7 17.8 12.2'},
+ comic:{fill:'M4 6.6C4 4.8 5.5 4 7.5 4L17 4.2C19 4.3 20.2 5.2 20 7L19.8 13.5C19.7 15 18.5 15.8 16.8 15.8L10 15.9 6 19.8 6.8 15.8C5 15.6 4 14.8 4 13.2Z',line:'M4 6.6C4 4.8 5.5 4 7.5 4L17 4.2C19 4.3 20.2 5.2 20 7L19.8 13.5C19.7 15 18.5 15.8 16.8 15.8L10 15.9 6 19.8 6.8 15.8C5 15.6 4 14.8 4 13.2Z',dot:[[8.6,10],[12,10.1],[15.4,9.9]]},
+ art:{fill:'M12 3.8C7 3.8 3.6 7.3 3.8 12 4 16.6 7.8 20.3 12.2 20.2 13.8 20.1 14.3 19 13.6 17.6 12.9 16.2 13.8 14.9 15.4 15L17.4 15.1C19.2 15.1 20.3 14 20.2 12 20 7.2 16.6 3.8 12 3.8Z',line:'M12 3.8C7 3.8 3.6 7.3 3.8 12 4 16.6 7.8 20.3 12.2 20.2 13.8 20.1 14.3 19 13.6 17.6 12.9 16.2 13.8 14.9 15.4 15L17.4 15.1C19.2 15.1 20.3 14 20.2 12 20 7.2 16.6 3.8 12 3.8Z',dot:[[8,10.4],[11,7.2],[15.3,8],[8.4,14.6]]},
+ gear:{fill:'M12 6.4C15.1 6.3 17.6 8.8 17.6 12 17.5 15.1 15 17.6 12 17.6 8.9 17.6 6.4 15.1 6.4 12 6.5 8.9 8.9 6.4 12 6.4Z',line:'M12 6.4C15.1 6.3 17.6 8.8 17.6 12 17.5 15.1 15 17.6 12 17.6 8.9 17.6 6.4 15.1 6.4 12 6.5 8.9 8.9 6.4 12 6.4ZM12 9.8C13.3 9.8 14.2 10.8 14.2 12 14.1 13.2 13.2 14.2 12 14.1 10.8 14.1 9.8 13.2 9.9 12 9.9 10.7 10.8 9.8 12 9.8ZM12 2.9 12.1 5.2M12 18.8 11.9 21.1M2.9 12.1 5.2 12M18.8 11.9 21.1 12M5.6 5.5 7.2 7.2M16.8 16.8 18.4 18.5M5.5 18.4 7.2 16.8M16.8 7.2 18.5 5.6'},
+ moon:{fill:'M15.8 3.6C10.6 3.9 6.8 7.8 7 12.6 7.2 17.2 11 20.6 16 20.3 12.6 18.6 10.9 15.4 11.1 11.9 11.3 8.3 13.1 5.4 15.8 3.6Z',line:'M15.8 3.6C10.6 3.9 6.8 7.8 7 12.6 7.2 17.2 11 20.6 16 20.3 12.6 18.6 10.9 15.4 11.1 11.9 11.3 8.3 13.1 5.4 15.8 3.6ZM18.4 8.2 18.5 10.4M17.3 9.3 19.6 9.3'},
+ star:{fill:'M12 3.5 14.4 9 20.3 9.4 15.8 13.2 17.3 19.3 12 16 6.8 19.4 8.2 13.3 3.7 9.5 9.6 9Z',line:'M12 3.5 14.4 9 20.3 9.4 15.8 13.2 17.3 19.3 12 16 6.8 19.4 8.2 13.3 3.7 9.5 9.6 9Z'}};
+// 같은 선을 살짝 비껴 한 번 더 그어서 연필로 두 번 그은 느낌을 냅니다.
+const ic=n=>{const d=ICONS[n];if(!d)return'';const dots=(d.dot||[]).map(([x,y])=>`M${x} ${y}l.15 .1`).join('');
+ return `<svg class="hd" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="${d.fill}"/><g><path d="${d.line}"/>${dots?`<path d="${dots}" style="stroke-width:2.6"/>`:''}</g><g class="ghost" transform="translate(.45 -.35) rotate(.8 12 12)"><path d="${d.line}"/></g></svg>`};
+document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=ic(e.dataset.i)});
 const items=[
 {id:'byeori',a:'stella',k:'tale',t:'사춘기 별이',s:'오늘도 힘들어',img:'covers/byeori.png',file:'books/byeori.html',c:'#1e2c55',d:'2026.12'},
 {id:'upa1',a:'ayla',k:'tale',t:'우파의 하루',s:'1편',img:'covers/upa1.png',file:'books/upa1.html',c:'#1f5563',d:'2026.12'},
@@ -212,12 +205,12 @@ const render=()=>{
  dock.querySelectorAll('a').forEach(a=>{const k=a.dataset.k;if(k!=='home')a.href='#'+hashOf(au,k);a.toggleAttribute('aria-current',k===cur);if(k===cur)a.setAttribute('aria-current','page')});
  if(cur==='home'){
   ttl.innerHTML='작은 <span>서재</span>';hello.textContent=greet();whoEl.innerHTML='';
-  const kids=authors.map(x=>{const n=items.filter(i=>i.a===x.a).length;return `<a class="kid" href="#${x.a}-tales" style="--ac:${x.ac}"><span class="face">${x.f}</span><b>${esc(x.n)}</b><small>${esc(x.n)}의 책장 가기</small><em>${n}권</em></a>`}).join('');
+  const kids=authors.map(x=>{const n=items.filter(i=>i.a===x.a).length;return `<a class="kid" href="#${x.a}-tales" style="--ac:${x.ac}"><span class="face" style="--fc:${x.fc}">${ic(x.f)}</span><b>${esc(x.n)}</b><small>${esc(x.n)}의 책장 가기</small><em>${n}권</em></a>`}).join('');
   const recent=items.slice().reverse().map(b=>`<div>${card(b)}<p class="who-tag">${esc(who(b.a).n)}</p></div>`).join('');
   view.innerHTML=`<div class="kids">${kids}</div><div class="sec"><h2>새로 들어온 작품</h2><span>옆으로 밀어 보세요</span></div><div class="row">${recent}</div><p class="tip">✏️ 새 그림을 그리면 엄마 아빠에게 보여 주세요. 여기 책장에 꽂아 줄게요!</p>`;
   return}
  const A=who(au);ttl.innerHTML=`${esc(A.n)} <span>${word[cur]}</span>`;hello.textContent=`${A.n}가 직접 그린 ${word[cur]}이에요. 누르면 열려요.`;
- whoEl.innerHTML=authors.map(x=>`<a href="#${hashOf(x.a,cur)}" style="--ac:${x.ac}" ${x.a===au?'aria-current="page"':''}><i>${x.f}</i>${esc(x.n)}</a>`).join('');
+ whoEl.innerHTML=authors.map(x=>`<a href="#${hashOf(x.a,cur)}" style="--ac:${x.ac};--fc:${x.fc}" ${x.a===au?'aria-current="page"':''}><i>${ic(x.f)}</i>${esc(x.n)}</a>`).join('');
  const list=items.filter(x=>x.a===au&&x.k===cur);
  if(!list.length){view.innerHTML=`<div class="empty"><div class="slot">첫 ${word[cur]}<br>자리</div>아직 비어 있어요.<br>첫 ${word[cur]}을 기다리고 있어요!</div>`;return}
  if(cur==='art'){view.innerHTML=`<div class="wall">${list.map(frame).join('')}<div class="slot">다음 그림<br>자리</div></div>`;return}
@@ -238,11 +231,6 @@ view.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)re
 back.addEventListener('click',()=>{location.hash=prev});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rd.classList.contains('on'))location.hash=prev});
 addEventListener('hashchange',route);route();
-// 시안 바꾸기 (?t=night|pastel|sketch 로도 열 수 있음)
-const meta=document.querySelector('meta[name=theme-color]'),TC={night:'#141f3d',pastel:'#fff5ef',sketch:'#fdfbf5'};
-const setTheme=t=>{if(!TC[t])t='night';document.documentElement.dataset.theme=t;meta.content=TC[t];document.querySelectorAll('#pick [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
-document.getElementById('pick').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTheme(b.dataset.t)});
-const q=new URLSearchParams(location.search);setTheme(q.get('t')||'night');if(q.has('shot'))document.body.classList.add('shot');
 }
 </script>
 <script>{
